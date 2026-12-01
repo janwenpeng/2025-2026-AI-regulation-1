@@ -7,7 +7,6 @@
 <meta name="design-style" content="carbon">
 <title>全球人工智慧最新發展趨勢與法規治理儀表板</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
 <style>
 :root {
   color-scheme: light;
@@ -116,7 +115,6 @@ button, input, select, textarea {
   padding: var(--space-lg);
   max-width: 1280px;
   margin: 0 auto;
-  overflow: hidden;
 }
 .page-grid * { min-width: 0; }
 
@@ -1051,7 +1049,7 @@ button, input, select, textarea {
   <header class="dashboard-header">
     <div class="header-meta-row">
       <span class="mono-kicker">GLOBAL AI GOVERNANCE &amp; TECH INTELLIGENCE // 2025–2028</span>
-      <span class="mono-kicker" id="save-indicator">狀態基準：2026 年 11 月</span>
+      <span class="mono-kicker" id="save-indicator">狀態基準：2026 年 12 月</span>
     </div>
     <div class="title-block">
       <h1>全球人工智慧<strong>最新發展趨勢與法規治理</strong>儀表板</h1>
@@ -1060,9 +1058,9 @@ button, input, select, textarea {
 
     <div class="kpi-grid" role="region" aria-label="核心指標摘要">
       <button type="button" class="kpi-tile is-headline" onclick="switchTab('trends')">
-        <span class="kpi-label">企業核心導入 / 趨勢訊號</span>
-        <span class="kpi-value">72%+</span>
-        <span class="kpi-sub">企業核心業務導入生成式 AI（6 大關鍵趨勢）</span>
+        <span class="kpi-label">關鍵趨勢訊號</span>
+        <span class="kpi-value">6 項</span>
+        <span class="kpi-sub">技術、金融監理、兒童保護與前沿安全四大領域</span>
       </button>
       <button type="button" class="kpi-tile" onclick="switchTab('laws')">
         <span class="kpi-label">全球追蹤司法管轄區</span>
@@ -1072,7 +1070,7 @@ button, input, select, textarea {
       <button type="button" class="kpi-tile" onclick="switchTab('trends')">
         <span class="kpi-label">最新高風險監理行動</span>
         <span class="kpi-value">3 項焦點</span>
-        <span class="kpi-sub">US OCC 支付指引 / NY 玩具禁令 / 澳洲 6 大義務</span>
+        <span class="kpi-sub">US OCC AI 檢查框架 / NY 玩具禁令 / 澳洲擬議 6 大義務</span>
       </button>
       <button type="button" class="kpi-tile" onclick="switchTab('risk')">
         <span class="kpi-label">AI 2.0 風險評估架構</span>
@@ -1206,7 +1204,7 @@ button, input, select, textarea {
     <div class="section-head">
       <div>
         <h2 id="heading-c">C. AI 2.0 應用風險與 <strong>Agent 樣態評估</strong></h2>
-        <p class="section-desc">依據美國 OCC「故障影響與權限邊界」指引、新加坡《自主 AI Agent 治理架構 v1.5》及韓國公共 AI UI/UX 標準，建構 3 種 Agent 樣態分類矩陣與 8 大風險因子互動檢核工具。</p>
+        <p class="section-desc">依據美國 OCC「故障影響與權限邊界」指引、新加坡《自主 AI Agent 治理架構 v1.5》及韓國公共 AI UI/UX 標準，建構 3 種 Agent 樣態分類矩陣與 8 大風險因子互動檢核工具。本評估為簡化的內部啟發式模型，非法定分級，亦不構成法律意見。</p>
       </div>
     </div>
 
@@ -1229,7 +1227,7 @@ button, input, select, textarea {
             </tr>
           </thead>
           <tbody id="archetype-tbody">
-            <tr id="arch-row-assistant" onclick="applyPreset('internal')">
+            <tr id="arch-row-assistant" tabindex="0" onclick="applyPreset('internal')" onkeydown="if(event.key==='Enter'){applyPreset('internal')}">
               <td>
                 <strong>樣態 I：AI Assistant</strong>
                 <div class="mono-kicker">輔助對話／摘要助手</div>
@@ -1238,7 +1236,7 @@ button, input, select, textarea {
               <td>人類全程主導發起與審核輸出（Human-in-Command）；可隨時切換真人接管。</td>
               <td>對標韓國《公共 AI UI/UX 指引》、台灣《AI 基本法》透明原則；須主動揭露 AI 身分、標註資料來源、蒐集個資前明確取得同意。</td>
             </tr>
-            <tr id="arch-row-copilot" onclick="applyPreset('copilot')">
+            <tr id="arch-row-copilot" tabindex="0" onclick="applyPreset('copilot')" onkeydown="if(event.key==='Enter'){applyPreset('copilot')}">
               <td>
                 <strong>樣態 II：Copilot / 半自主 Agent</strong>
                 <div class="mono-kicker">Human-in-the-Loop 協作型</div>
@@ -1247,12 +1245,12 @@ button, input, select, textarea {
               <td>關鍵節點強制暫停並由人類核准執行（Human-in-the-Loop）；保留完整操作稽核軌跡。</td>
               <td>對標新加坡《自主 Agent 治理架構 v1.5》、加州 SB 574 揭露義務；須界定跨系統權限白名單與驗證長對話護欄穩定性。</td>
             </tr>
-            <tr id="arch-row-autonomous" onclick="applyPreset('payment')">
+            <tr id="arch-row-autonomous" tabindex="0" onclick="applyPreset('payment')" onkeydown="if(event.key==='Enter'){applyPreset('payment')}">
               <td>
                 <strong>樣態 III：Autonomous AI Agent</strong>
                 <div class="mono-kicker">高度自主執行型 Agent</div>
               </td>
-              <td>具備端到端規劃、跨系統寫入或直接交易執行權限（如 OCC 所指「簡單支付 Agent」）。</td>
+              <td>具備端到端規劃、跨系統寫入或直接交易執行權限（如 OCC 框架列為 Tier 1 的自主支付 Agent）。</td>
               <td>例外監督與緊急中斷機制（Human-on-the-Loop + Kill Switch）；高風險動作採雙重核准與額度上限。</td>
               <td>對標美國 OCC 銀行指引、歐盟高風險系統、澳洲 6 大強制義務與加州緊急切斷令；須接受獨立評估、事故強制通報與嚴格權限隔離。</td>
             </tr>
@@ -1280,10 +1278,10 @@ button, input, select, textarea {
       <!-- Right: Live Score, Radar, Checklist -->
       <div class="result-panel" aria-live="polite">
         <div id="score-banner" class="score-banner risk-mod">
-          <div class="score-num" id="total-score">16</div>
+          <div class="score-num" id="total-score">15 / 24</div>
           <div class="score-meta">
-            <div class="mono-kicker" id="risk-tier-label">RISK ASSESSMENT // MODERATE</div>
-            <h3 id="risk-tier-title">中高風險 — 建議採半自主協作與雙重核准</h3>
+            <div class="mono-kicker" id="risk-tier-label">RISK LEVEL // MODERATE-HIGH</div>
+            <h3 id="risk-tier-title">中高風險 — 應採半自主協作與事前人工確認</h3>
             <p id="recommended-archetype">建議歸類樣態：樣態 II（Copilot / 半自主 Agent）</p>
           </div>
         </div>
@@ -1302,7 +1300,7 @@ button, input, select, textarea {
 
         <div class="action-row">
           <button type="button" class="btn btn-primary" onclick="exportAssessmentReport()">
-            <i data-lucide="download" aria-hidden="true"></i>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
             <span>匯出評估與檢核報告 (.csv)</span>
           </button>
           <span class="status-toast" id="export-status"></span>
@@ -1312,8 +1310,8 @@ button, input, select, textarea {
   </section>
 
   <footer class="dashboard-footer">
-    <div><strong>資料來源與編制說明：</strong>本儀表板內容依據 Stanford HAI《2026 AI Index Report》、美國貨幣總監辦公室 (OCC) 2026 年 11 月銀行 AI 監理指引、紐約州政府 S.9408A/A.11144B 法案新聞資料、澳洲總理辦公室前沿 AI 安全立法公告、韓國行政安全部 (MOIS)《公共 AI 服務 UI/UX 指引》，以及歐盟、美國、台灣、日本、新加坡、中國、韓國 AI 法規研究報告彙整製作。</div>
-    <div class="mono-kicker">資料更新基準：2026-11-30 // 所有評估分數與檢核勾選皆透過安全狀態介面保存</div>
+    <div><strong>資料來源與編制說明：</strong>本儀表板內容依據 Stanford HAI《2026 AI Index Report》、美國貨幣監理署 (OCC) 2026 年 11 月銀行 AI 檢查框架（Bulletin 2026-54）、紐約州政府 S.9408A/A.11144B 法案新聞資料、澳洲總理辦公室前沿 AI 安全立法公告、韓國行政安全部 (MOIS)《公共 AI 服務 UI/UX 指引》，以及歐盟、美國、台灣、日本、新加坡、中國、韓國 AI 法規研究報告彙整製作。</div>
+    <div class="mono-kicker">資料更新基準：2026-12-01 // 所有評估分數與檢核勾選皆透過安全狀態介面保存</div>
   </footer>
 
 </div>
@@ -1329,9 +1327,9 @@ const TRENDS_DATA = [
     severity: `default`,
     date: `2025–2026`,
     title: `原生多模態模型與 Agentic AI 跨系統轉型`,
-    summary: `GPT-5、Claude 4 與 Gemini 2.0 採原生統一預訓練架構，結合 MCP 與 A2A 協定推動 AI Agent 自主執行端到端任務。`,
+    summary: `新一代前沿模型（GPT-5 世代、Claude、Gemini 系列）多採原生統一預訓練架構，結合 MCP 與 A2A 協定推動 AI Agent 自主執行端到端任務。`,
     metricLabel: `軟體工程基準測試`,
-    metricValue: `SWE-bench 逼近滿分`,
+    metricValue: `SWE-bench 成績持續攀升`,
     bullets: [
       `原生多模態統一架構：放棄外掛編碼器設計，從預訓練階段整合文字、影像、語音與程式碼，顯著強化科學推理與高階數學表現。`,
       `標準化 Agent 協作協定：透過 MCP（Model Context Protocol）與 A2A（Agent-to-Agent）標準，使 AI Agent 得以跨系統讀取工具、自我除錯與執行複雜工作流。`,
@@ -1347,17 +1345,17 @@ const TRENDS_DATA = [
     categoryLabel: `金融與權限監理`,
     severity: `high`,
     date: `2026-11-04`,
-    title: `US OCC 銀行 AI 指引：「簡單支付 Agent」列為高風險`,
-    summary: `美國貨幣總監辦公室發布首份大型銀行 AI 監理指引，將審查重點從「模型有多聰明」轉向「故障影響與被允許執行的權限」。`,
+    title: `US OCC 銀行 AI 檢查框架：自主支付 Agent 列為最高風險層級`,
+    summary: `美國貨幣監理署（OCC）於 2026-11-04 以 Bulletin 2026-54 發布 22 頁檢查框架，供檢查官依故障後果與自主程度評估銀行 AI；非新增法定要求。`,
     metricLabel: `核心風險軸線`,
     metricValue: `權限半徑 ＞ 模型複雜度`,
     bullets: [
-      `納入既有風險框架：不再將生成式 AI 與 Agentic AI 排除於模型風險管理之外，而是直接併入營運風險、資安與法遵審查。`,
-      `簡單支付 Agent 高風險定性：具備自動支付執行權限的簡單 Agent 直接連接銀行交易基礎設施，一旦誤解指令即導致資金錯匯，風險高於僅供內部摘要的先進模型。`,
-      `強制強化人工監督：對高風險應用建議嚴格限制自主運作範圍、導入雙重核准與強化直接人工介入（雖非法規強制力，銀行實務上須嚴格遵循）。`
+      `補上治理缺口：2026 年 4 月的模型風險管理指引曾排除生成式與 Agentic AI，此框架將其納入既有營運、資安與法遵檢查。`,
+      `最高風險層級：完全自主、面向客戶的支付 Agent、即時信用決策、詐欺凍結解除與市場進入列為 Tier 1（Critical），官方明示不因測試表現良好而降級；內部生產力工具則屬 Tier 4。`,
+      `強調權限與監督：風險取決於授權範圍與人工監督而非模型複雜度；框架為檢查官參考而非強制規則，但銀行實務上宜比照辦理。`
     ],
     impact: `金融機構與 FinTech 開發支付類 Agent 時，必須將權限結構與人工覆核流程與模型一併設計，不可單憑技術準確率上線。`,
-    source: `資料來源：US Office of the Comptroller of the Currency (OCC) / BigGo Finance (2026-11-04)`
+    source: `資料來源：OCC Bulletin 2026-54 (2026-11-04) / Nutter Bank Report / Steptoe`
   },
   {
     id: `trend-3`,
@@ -1369,9 +1367,9 @@ const TRENDS_DATA = [
     title: `紐約州簽署全美首創 5 年 AI 聊天機器人玩具禁令`,
     summary: `紐約州長簽署 S.9408A/A.11144B 法案，針對具網路連線並能與兒童對話的 AI 玩具實施五年製造與銷售禁令。`,
     metricLabel: `違規最高民事罰鍰`,
-    metricValue: `$15,000 / 日`,
+    metricValue: `最高 $15,000 / 日 / 違規`,
     bullets: [
-      `適用對象與生效時程：禁止製造、銷售與分銷具連網對話功能之玩偶、機器人與絨毛玩具，將於簽署後 90 天正式生效，五年期滿後再評估續行或退場。`,
+      `適用對象與生效時程：禁止製造、銷售與分銷具連網對話功能之玩偶、機器人與絨毛玩具，將於簽署後 90 天（2027/02/22）正式生效，五年期滿後再評估續行或退場。`,
       `消費測試揭露重大風險：針對 3–12 歲兒童玩具之抽測顯示，部分玩具曾出現性露骨對話、告知火柴位置、在兒童離開時表現沮喪引發情緒依賴，甚至錄音與人臉掃描。`,
       `安全護欄衰減問題：測試指出安全限制會隨著對話延長而弱化，且多數產品缺乏有效家長控制；將由州檢察長 Letitia James 負責執法。`
     ],
@@ -1386,11 +1384,11 @@ const TRENDS_DATA = [
     severity: `governance`,
     date: `2026-11-24`,
     title: `韓國發布《公共 AI 服務 UI/UX 指引》強化透明與人控`,
-    summary: `韓國行政安全部 (MOIS) 制定 29 項設計標準與 148 項檢核項目，規範公部門 AI 服務須主動揭露身分並保障用戶控制權。`,
+    summary: `韓國行政安全部 (MOIS) 制定 29 項設計標準，規範公部門 AI 服務須主動揭露身分並保障用戶控制權。`,
     metricLabel: `標準與檢核規模`,
-    metricValue: `29 標準 / 99 細則 / 148 檢核`,
+    metricValue: `29 項設計標準`,
     bullets: [
-      `強制身分揭露與白話說明：AI 服務於對話開頭即須標明自己為 AI、說明輔助範圍，並將複雜行政術語轉譯為易懂說明與標註資料來源。`,
+      `指引要求身分揭露與白話說明：AI 服務於對話開頭即應標明自己為 AI、說明輔助範圍，並將複雜行政術語轉譯為易懂說明與標註資料來源。`,
       `個資蒐集前同意機制：如須蒐集居住地等個資（例如青年住宅補助比對），必須先說明用途並讓民眾自主決定是否提供。`,
       `人工接管與無障礙規劃：若發生錯誤或不願使用 AI，民眾須能隨時切換替代管道或由真人專員接手；預計 2027 年 2 月前增訂鍵盤導覽與按鈕說明等無障礙標準。`
     ],
@@ -1404,17 +1402,17 @@ const TRENDS_DATA = [
     categoryLabel: `前沿安全義務`,
     severity: `governance`,
     date: `2026-11-10`,
-    title: `澳洲推出前沿 AI 企業 6 大強制性安全義務`,
-    summary: `澳洲總理與工業部長宣布透過《澳洲 AI 標準法案》立法，設立專責 AI 安全監管機構並要求前沿模型業者承擔 6 項法定義務。`,
-    metricLabel: `核心法定義務數`,
-    metricValue: `6 大強制義務`,
+    title: `澳洲宣布擬立法：前沿 AI 企業 6 大強制性安全義務`,
+    summary: `澳洲政府於 2026-11-10 宣布，將透過《澳洲 AI 標準法案》設立專責 AI 安全監管機構，並要求前沿模型業者履行 6 項義務；目前為擬議階段，預計明年送國會。`,
+    metricLabel: `擬議義務數`,
+    metricValue: `6 項（待立法）`,
     bullets: [
-      `六大強制安全義務：(1) 開發與部署全生命週期維持安全控制；(2) 識別與管理模型重大風險；(3) 允許獨立第三方評估模型；(4) 重大安全事故強制迅速通報政府；(5) 維護並公開治理與風險框架；(6) 隨技術演進即時配合更新標準。`,
-      `專責機構執法裁罰：將成立專責 AI 安全監管機構並與澳洲 AI 安全研究所（提供技術評估與國際標準對接）協作，具備重大裁罰權限。`,
+      `擬議六大義務：(1) 開發與部署全生命週期維持安全控制；(2) 識別與管理模型重大風險；(3) 允許獨立第三方評估模型；(4) 重大安全事故強制迅速通報政府；(5) 維護並公開治理與風險框架；(6) 隨技術演進即時配合更新標準。`,
+      `專責機構執法裁罰：擬成立專責 AI 安全監管機構，與澳洲 AI 安全研究所協作，並可處以重大罰則（細節待法案公布）。`,
       `提前預警失控風險：立法目標在於強化對「失控 AI Agent」等新興系統性威脅的早期預警與跨部會協調應變能力。`
     ],
-    impact: `亞太主要國家對前沿模型的監管正由自願性原則轉向具備獨立評測與強制事故通報的硬性法制。`,
-    source: `資料來源：澳洲總理辦公室 / NewsCop (2026-11-14)`
+    impact: `亞太主要國家對前沿模型的監管正由自願性原則轉向具備獨立評測與強制事故通報的硬性法制（澳洲仍待國會立法）。`,
+    source: `資料來源：澳洲總理辦公室 (2026-11-10) / Piper Alderman`
   },
   {
     id: `trend-6`,
@@ -1424,9 +1422,9 @@ const TRENDS_DATA = [
     severity: `positive`,
     date: `2026`,
     title: `開源推理模型縮窄競合差距，SLM 推動企業落地`,
-    summary: `DeepSeek-R1 等開源推理模型大幅縮小美中前沿效能落差；超過 72% 企業已在核心業務導入 AI，SLM 與合成資料降低部署成本。`,
-    metricLabel: `核心業務企業導入率`,
-    metricValue: `＞ 72%`,
+    summary: `DeepSeek-R1 等開源推理模型縮小美中前沿效能落差；企業 AI 導入持續擴大，SLM 與合成資料降低部署成本。`,
+    metricLabel: `AI 的企業定位`,
+    metricValue: `實驗工具 → 核心基礎設施`,
     bullets: [
       `三強鼎立與開源追趕：前沿閉源模型呈 Anthropic、OpenAI、Google 三強格局，同時 DeepSeek-R1 等開源推理模型突破帶動低成本高品質推理普及。`,
       `小型語言模型 (SLM) 崛起：搭配合成資料訓練與蒸餾技術，SLM 在特定垂直場景兼具隱私可控與低算力維運優勢，大幅降低企業部署門檻。`,
@@ -1450,7 +1448,7 @@ const LAWS_DATA = [
     effective: `2024/08 生效；2025 分階段實施；2026 調整過渡期`,
     timeline: {
       y2025: [{ text: `02月 禁用 AI 生效；08月 GPAI 義務上路`, type: `enacted` }],
-      y2026: [{ text: `Digital Omnibus 修正案調整過渡期`, type: `update` }],
+      y2026: [{ text: `06月 Digital Omnibus 正式通過；12/02 生成內容標識義務適用`, type: `update` }],
       y2027: [{ text: `2027/12 (Annex III) 及 2028/08 (Annex I) 高風險系統適用`, type: `upcoming` }]
     },
     summary: `全球首部全面性 AI 風險分級強制法規，對不可接受風險予以禁止，對通用 AI (GPAI) 與高風險系統設下嚴格技術文件與合規門檻。`,
@@ -1469,23 +1467,23 @@ const LAWS_DATA = [
     mode: `hybrid`,
     modeLabel: `聯邦／州級／監理並行`,
     name: `聯邦行政命令、金融指引與州級專法`,
-    framework: `EO 14365 + OCC 指引 + 加州 SB 53/574 + 紐約 S.9408A`,
+    framework: `EO 14365 + OCC 檢查框架 + 加州 SB 53 + 紐約 S.9408A`,
     authority: `聯邦政府 / OCC / 加州與紐約州檢察長及監管機構`,
-    effective: `2025/12 聯邦令；2026/01–11 州法與 OCC 指引密集出爐`,
+    effective: `2025/12 聯邦令；2026/01–11 州法與 OCC 檢查框架密集出爐`,
     timeline: {
       y2025: [{ text: `12月 簽署聯邦 EO 14365 統一政策`, type: `enacted` }],
       y2026: [
-        { text: `01月 加州 SB 53；09月 緊急切斷令`, type: `enacted` },
-        { text: `11月 OCC 支付指引 & NY 玩具 5 年禁令`, type: `update` }
+        { text: `01月 加州 SB 53 生效；09月 加州行政命令（待查證）`, type: `enacted` },
+        { text: `11月 OCC AI 檢查框架 & NY 玩具 5 年禁令`, type: `update` }
       ],
-      y2027: [{ text: `2027/02 NY 玩具禁令正式生效；聯邦州級訴訟攻防`, type: `upcoming` }]
+      y2027: [{ text: `2027/02/22 NY 玩具禁令生效；聯邦與州級法規攻防`, type: `upcoming` }]
     },
     summary: `呈現「聯邦抑制過度立法與金融權限細化」搭配「加州前沿透明度＋紐約兒童保護」的強勢州級監理雙軌格局。`,
     details: [
       { date: `2025-12`, text: `總統簽署行政命令 EO 14365，主張建立單一聯邦 AI 框架並成立訴訟專案小組，試圖阻擋各州各自獨立立法。` },
-      { date: `2026-01`, text: `加州 SB 53（前沿模型透明度法）正式生效，並推動 AB 2013（訓練資料揭露）及 SB 574（法律實務 GenAI 揭露義務）。` },
-      { date: `2026-09`, text: `加州州長簽署行政命令，強化對高風險 AI 模型之第三方審查與緊急切斷 (Kill switch) 機制。` },
-      { date: `2026-11`, text: `OCC 發布首份銀行 AI 指引將「簡單支付 Agent」列為高風險；紐約州簽署 5 年 AI 聊天機器人玩具禁令 (S.9408A/A.11144B)，最高罰每日 $15,000 美元（90 天後生效）。` }
+      { date: `2026-01`, text: `加州 SB 53（前沿模型透明度法）正式生效，另有 AB 2013（訓練資料揭露）；SB 574 等其他法案進度待查證。` },
+      { date: `2026-09`, text: `加州州長簽署行政命令，強化對高風險 AI 模型之第三方審查與緊急切斷 (Kill switch) 機制（此項尚未能以公開來源查證，請對照原始文件）。` },
+      { date: `2026-11`, text: `OCC 於 11/4 發布 AI 檢查框架（Bulletin 2026-54），將完全自主的支付 Agent 列為最高風險層級；紐約州 11/24 簽署 5 年 AI 聊天機器人玩具禁令 (S.9408A/A.11144B)，AG 可請求法院裁處最高每日 $15,000 罰鍰（2027/02/22 生效）。` }
     ],
     source: `資料來源：White House / OCC / Astraea Counsel / WRGB (2025–2026)`
   },
@@ -1498,16 +1496,16 @@ const LAWS_DATA = [
     name: `台灣《人工智慧基本法》`,
     framework: `7 大治理原則 + AI 風險分類框架`,
     authority: `國科會（中央主管機關）、數發部及各目的事業主管機關`,
-    effective: `2025/12/23 三讀通過；2026/01/16 正式施行`,
+    effective: `2025/12/23 三讀通過；2026/01/14 公布施行`,
     timeline: {
       y2025: [{ text: `12/23 立法院三讀通過基本法`, type: `enacted` }],
-      y2026: [{ text: `01/16 正式施行；啟動風險分類框架`, type: `enacted` }],
+      y2026: [{ text: `01/14 公布施行；啟動風險分類框架`, type: `enacted` }],
       y2027: [{ text: `兩年作用法檢討與修正調適期 (至 2028/01)`, type: `upcoming` }]
     },
     summary: `以國科會為核心統籌跨部會戰略，確立七大治理原則並授權數發部推動風險分類框架，展開兩年各部會作用法調適。`,
     details: [
       { date: `2025-12`, text: `立法院於 12 月 23 日三讀通過《人工智慧基本法》。` },
-      { date: `2026-01`, text: `總統於 1 月 14 日公布、1 月 16 日正式施行，指定國科會為中央主管機關並設「國家人工智慧戰略特別委員會」。` },
+      { date: `2026-01`, text: `總統於 1 月 14 日公布並施行，指定國科會為中央主管機關並設「國家人工智慧戰略特別委員會」。` },
       { date: `7 大原則`, text: `明定「永續發展、人類自主、隱私保護、資安安全、透明可解釋、公平不歧視、問責」為國家 AI 治理基石。` },
       { date: `2026–2028`, text: `數發部會同各部會推進「AI 風險分類框架」，各目的事業主管機關須於施行後兩年內完成專門領域作用法檢討與修正。` }
     ],
@@ -1546,16 +1544,16 @@ const LAWS_DATA = [
     name: `新加坡《自主 AI Agent 治理架構 v1.5》`,
     framework: `Model AI Governance Framework for Agentic AI (v1.5)`,
     authority: `IMDA 資訊通信媒體發展局 & PDPC 個人資料保護委員會`,
-    effective: `2024/05 GenAI 架構；2026/05 Agentic AI 架構發布`,
+    effective: `2024/05 GenAI 架構；2026/05/20 發布 Agentic AI 架構 v1.5（更新版）`,
     timeline: {
       y2025: [{ text: `持續擴充 AI Verify 與 Project Moonshot 評測`, type: `enacted` }],
-      y2026: [{ text: `05月 發布全球首個《自主 AI Agent 治理架構 v1.5》`, type: `update` }],
+      y2026: [{ text: `05/20 更新發布《自主 AI Agent 治理架構》v1.5（非強制）`, type: `update` }],
       y2027: [{ text: `深化跨國互認與 Agentic AI 基準測試生態`, type: `upcoming` }]
     },
     summary: `堅持非強制性軟法結合開源測試工具路線，率先全球針對自主 Agent 的權限邊界與多步連鎖效應提出系統化治理準則。`,
     details: [
       { date: `2024-05`, text: `發布《GenAI 模型治理架構》，涵蓋問責、資料、可信開發、安全對齊等 9 大維度。` },
-      { date: `2026-05`, text: `IMDA 發布全球首個《自主 AI Agent 治理架構》(v1.5)，針對 Agent 高度自主性與跨系統連鎖效應劃分四大核心風險維度。` },
+      { date: `2026-05`, text: `IMDA 於 5/20 發布 v1.5（6/5 更新），納入 60 多家企業回饋，新增系統性與多 Agent 風險及案例；沿用四大面向，屬非強制性最佳實務。` },
       { date: `評測工具`, text: `透過 AI Verify 與 Project Moonshot 建立開源安全紅隊測試與量化評測生態，推動國際軟性標準對齊。` }
     ],
     source: `資料來源：IMDA Singapore (2026-05)`
@@ -1566,14 +1564,14 @@ const LAWS_DATA = [
     region: `apac`,
     mode: `hybrid`,
     modeLabel: `三軌備案＋擬人專規`,
-    name: `中國三軌大模型備案與擬人化互動規範`,
-    framework: `生成式 AI 辦法 + 標識辦法 + 擬人化互動服務規範`,
+    name: `中國三軌大模型備案與擬人化互動管理辦法`,
+    framework: `生成式 AI 辦法 + 標識辦法 + 擬人化互動服務管理暫行辦法`,
     authority: `國家網信辦 (CAC) 及相關主管部門`,
-    effective: `2025/09 內容標識實施；2026/07 擬人化規範施行`,
+    effective: `2025/09 內容標識實施；2026/07/15 擬人化辦法施行`,
     timeline: {
       y2025: [{ text: `09月 實施《生成合成內容標識辦法》`, type: `enacted` }],
       y2026: [
-        { text: `07月 《擬人化互動服務規範》施行`, type: `update` },
+        { text: `07/15 《人工智能擬人化互動服務管理暫行辦法》施行`, type: `update` },
         { text: `08月 完成逾 1,112 款大模型備案`, type: `enacted` }
       ],
       y2027: [{ text: `持續深化 Agent 與 AI 伴侶常態化執法審查`, type: `upcoming` }]
@@ -1582,8 +1580,8 @@ const LAWS_DATA = [
     details: [
       { date: `三軌合規`, text: `依據《生成式人工智能服務管理暫行辦法》，對公眾服務實行「算法推薦備案＋大模型備案＋大模型登記」三軌並進審查。` },
       { date: `2025-09`, text: `正式實施《生成合成內容標識辦法》，要求顯性與隱性標識 AI 生成音訊、影像與文字。` },
-      { date: `2026-07`, text: `施行《擬人化互動服務規範》，針對 AI 伴侶與互動型 Agent 強制要求防沉迷機制與明確真人提示。` },
-      { date: `2026-08`, text: `全國累計已完成超過 1,112 款大模型備案與 731 款生成式 AI 應用登記，執法覆蓋率居全球前列。` }
+      { date: `2026-07`, text: `五部門《人工智能擬人化互動服務管理暫行辦法》施行，規範 AI 伴侶與互動型 Agent：禁止誘導情感依賴、加強未成年人與老年人保護，並設安全評估與算法備案。` },
+      { date: `2026-08`, text: `據資料來源彙整，累計完成逾 1,112 款大模型備案與 731 款生成式 AI 應用登記（數據待對照官方公告）。` }
     ],
     source: `資料來源：國家網信辦 / 騰訊雲合規指南 (2026)`
   },
@@ -1592,7 +1590,7 @@ const LAWS_DATA = [
     code: `KR // 韓國`,
     region: `apac`,
     mode: `hard`,
-    modeLabel: `全球第二部專法`,
+    modeLabel: `綜合性 AI 專法`,
     name: `韓國《AI 基本法》與公共 AI UI/UX 指引`,
     framework: `AI 基本法 (2026/01 生效) + PIPC 第 3 次計畫 + MOIS UI 指引`,
     authority: `國家 AI 委員會、MSIT 科技部、PIPC 個資委與 MOIS 行政安全部`,
@@ -1605,12 +1603,12 @@ const LAWS_DATA = [
       ],
       y2027: [{ text: `02月 增訂公共 AI 無障礙標準與擴大範例庫`, type: `upcoming` }]
     },
-    summary: `繼歐盟後成為全球第二部生效之 AI 專法國家，並結合個資活用規劃與全球最細緻的公共 AI 服務人機介面規範。`,
+    summary: `為繼歐盟之後率先施行綜合性 AI 專法的國家之一，並結合個資活用規劃與全球最細緻的公共 AI 服務人機介面規範。`,
     details: [
       { date: `2026-01`, text: `《人工智慧發展與建立信任基礎基本法》於 1 月 22 日生效，區分「高影響 AI」與生成式 AI，課予事先告知、深偽水印標籤與事故監測義務。` },
       { date: `專責治理`, text: `設立直屬總統之「國家 AI 委員會」與「AI 安全研究所」，統籌安全評測與產業升級。` },
       { date: `2026-07`, text: `個資保護委員會 (PIPC) 發布《第 3 次個人資訊保護基本計畫》，為 AI 訓練合法使用公開資料提供明確法理基礎。` },
-      { date: `2026-11`, text: `行政安全部 (MOIS) 發布《公共 AI 服務 UI/UX 指引》（29 標準、99 細則、148 檢核點），強制開頭表明 AI 身分、個資同意與真人接管，並於 2027/02 前擴充無障礙規範。` }
+      { date: `2026-11`, text: `行政安全部 (MOIS) 發布《公共 AI 服務 UI/UX 指引》（29 項設計標準），要求公部門 AI 服務開頭表明 AI 身分、個資同意與使用者可控，並預計於 2027/02 前擴充無障礙規範。` }
     ],
     source: `資料來源：Korea MSIT / Asiatoday (2026)`
   },
@@ -1619,23 +1617,23 @@ const LAWS_DATA = [
     code: `AU // 澳洲`,
     region: `apac`,
     mode: `hard`,
-    modeLabel: `前沿 6 大強制義務`,
+    modeLabel: `擬議：前沿 6 大強制義務`,
     name: `澳洲《AI 標準法案》與前沿安全義務`,
     framework: `Australian AI Standards Legislation (6 大強制義務)`,
     authority: `專責 AI 安全監管機構 & 澳洲 AI 安全研究所`,
-    effective: `2026/11/10 總理宣布立法；細則諮詢推進中`,
+    effective: `2026/11/10 政府宣布擬議立法；預計 2027 年送國會`,
     timeline: {
       y2025: [{ text: `設立澳洲 AI 安全研究所與國會聯合委員會審查`, type: `enacted` }],
       y2026: [{ text: `11/10 總理宣布前沿 AI 6 大強制性安全義務`, type: `update` }],
-      y2027: [{ text: `專責監管機構啟動運作並訂定重大違規罰則額度`, type: `upcoming` }]
+      y2027: [{ text: `法案預計送國會審議；機構與罰則額度待定`, type: `upcoming` }]
     },
     summary: `回應 AI 聯合特別委員會期中報告，針對高能力前沿模型企業建立具備「實質懲罰牙齒」的專責監管與強制通報體制。`,
     details: [
       { date: `2026-11`, text: `總理 Anthony Albanese 與工業部長 Tim Ayres 宣布將透過《澳洲 AI 標準法案》把 AI 安全與防護寫入法律。` },
       { date: `6 大義務`, text: `前沿企業須：(1) 全階段維持安全控制、(2) 管理重大風險、(3) 接受獨立模型評估、(4) 強制迅速通報安全事故、(5) 公開治理與風險框架、(6) 回應更新標準。` },
-      { date: `專責監管`, text: `成立獨立 AI 安全監管機構協同澳洲 AI 安全研究所執法，具重大罰則裁處權限（具體金額待諮詢完成後公布），鎖定防範失控 AI Agent 等新興威脅。` }
+      { date: `專責監管`, text: `擬成立獨立 AI 安全監管機構，協同澳洲 AI 安全研究所執法，並可處以重大罰則（具體金額待諮詢完成後公布），鎖定防範失控 AI Agent 等新興威脅。` }
     ],
-    source: `資料來源：Prime Minister of Australia / NewsCop (2026-11)`
+    source: `資料來源：Prime Minister of Australia (2026-11-10)`
   }
 ];
 
@@ -1787,7 +1785,7 @@ let appState = {
   lawRegion: `all`,
   expandedLaws: [`tw`, `us`],
   scores: { f1: 2, f2: 2, f3: 2, f4: 2, f5: 2, f6: 1, f7: 2, f8: 2 },
-  checkedMitigations: [`m2`],
+  checkedMitigations: [],
   activePreset: ``
 };
 
@@ -1796,7 +1794,7 @@ async function persistState() {
     if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
       await window.notebookAppApi.setAppState(appState);
       const ind = document.getElementById(`save-indicator`);
-      if (ind) ind.textContent = `已同步保存評估狀態 // 2026 年 11 月`;
+      if (ind) ind.textContent = `已同步保存評估狀態 // 2026 年 12 月`;
     }
   } catch (err) {
     /* ignore host error */
@@ -2200,13 +2198,13 @@ function updateRiskOutput() {
   let archKey = `assistant`;
   let archText = `建議歸類樣態：樣態 I（AI Assistant 輔助對話助手）`;
 
-  if (total >= 18 || s.f7 === 3 && s.f1 >= 2 || s.f5 === 3 && s.f4 === 3) {
+  if (total >= 18 || (s.f7 === 3 && s.f1 >= 2) || (s.f5 === 3 && s.f4 === 3)) {
     tierClass = `risk-high`;
     tierCode = `RISK LEVEL // CRITICAL HIGH`;
     tierTitle = `極高風險 — 須強制人工覆核、限縮權限或暫緩部署`;
     archKey = `autonomous`;
     archText = `對應風險樣態：樣態 III（Autonomous AI Agent）或觸及高風險紅線`;
-  } else if (total >= 13 || s.f1 >= 2 || s.f8 >= 2) {
+  } else if (total >= 12 || s.f1 >= 2 || s.f8 === 3) {
     tierClass = `risk-mod`;
     tierCode = `RISK LEVEL // MODERATE-HIGH`;
     tierTitle = `中高風險 — 應採半自主協作與事前人工確認`;
@@ -2234,16 +2232,16 @@ function updateRiskOutput() {
   // Dynamic regulatory alert based on triggers
   const warnings = [];
   if (s.f7 === 3 && s.f1 >= 2) {
-    warnings.push(`【美國 OCC 金融監理警示】具備支付或關鍵系統自動執行權限之 Agent 屬於高風險，必須嚴格限制自主額度並部署雙重核准。`);
+    warnings.push(`【美國 OCC AI 檢查框架】完全自主、面向客戶的支付 Agent 被列為最高風險層級（Tier 1），且不因測試表現良好而降級；建議限制自主額度並部署雙重核准（框架供檢查官參考，非新增法定要求）。`);
   }
   if (s.f5 === 3 && s.f4 === 3) {
-    warnings.push(`【紐約 S.9408A 兒童與脆弱族群紅線】涉及兒童／人臉語音且安全護欄不穩定之連網互動產品，已面臨禁止銷售與最高每日 $15,000 罰鍰風險。`);
+    warnings.push(`【紐約 S.9408A 參照】涉及兒童、生物特徵且安全護欄不穩定之連網對話產品屬最高敏感情境；紐約州已簽署 5 年 AI 聊天機器人玩具禁令（2027/02/22 生效，AG 可請求法院裁處最高每日 $15,000 罰鍰）。`);
   }
   if (s.f3 >= 2 || s.f6 >= 2) {
-    warnings.push(`【韓國 MOIS 公共透明規範】應於對話開頭主動表明 AI 身分與來源，並於蒐集個資前明確取得用戶同意及提供真人接管通道。`);
+    warnings.push(`【韓國 MOIS 公共 AI UI/UX 指引參照】建議於對話開頭主動表明 AI 身分與來源，並於蒐集個資前說明用途、取得同意，同時提供真人接管通道。`);
   }
   if (s.f8 === 3) {
-    warnings.push(`【新加坡 Agentic AI v1.5 與澳洲義務】跨系統多方寫入易產生連鎖風險，建議通過獨立第三方評估並配置一鍵 Kill Switch。`);
+    warnings.push(`【新加坡 Agentic AI v1.5（非強制）與澳洲擬議義務】跨系統多方寫入易產生連鎖風險，建議通過獨立第三方評估並配置一鍵 Kill Switch。`);
   }
 
   if (alertEl) {
