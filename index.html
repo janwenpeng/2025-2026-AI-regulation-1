@@ -1,62 +1,45 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="briefing">
-  <title>全球七大樞紐 AI 法規監理趨勢與 AI 2.0 企業風險評估儀表板 (2025–2026)</title>
-
+  <title>全球 AI 法規治理與風險評估框架儀表板（2025–2028）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/plotly.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and surfaces: warm stone-white paper */
+      /* 1. Briefing Style Tokens */
       --background: #faf9f5;
       --surface-container-low: #ffffff;
       --surface-container: #f1efe8;
       --surface-container-high: #e6e2d6;
 
-      /* Ink */
       --on-surface: #17181a;
       --on-surface-variant: #56585c;
 
-      /* Rules */
       --outline: #17181a;
       --outline-variant: #dedad0;
-      --border-subtle: #c8c4b8;
+      --outline-subtle: #c8c4b8;
 
-      /* Accents */
       --primary: #17181a;
       --on-primary: #faf9f5;
       --primary-container: #f2b705;
       --on-primary-container: #17181a;
       --secondary: #1f4e5f;
-      --secondary-tint: #eaf2f5;
+      --secondary-soft: #e7eff2;
       --tertiary: #785008;
-      --tertiary-tint: #f5e6c4;
+      --tag-bg: #f5e6c4;
       --error: #b42318;
-      --error-tint: #fbeae8;
+      --error-soft: #fdecec;
       --on-error: #ffffff;
-
-      /* Semantic */
-      --positive: #2b6e52;
-      --positive-tint: #e8f3ee;
-      --warning: #785008;
-      --warning-tint: #f5e6c4;
-
-      /* Map surface tones */
-      --map-ocean: #eef3f5;
-      --map-land: #e9e5da;
-      --map-border: #cfc9ba;
 
       /* Data series */
       --data-1: #1f4e5f;
@@ -64,30 +47,49 @@
       --data-3: #2b6e52;
       --data-4: #b84a39;
       --data-context: #c4bfb2;
+      --map-land: #ebe6da;
+      --map-ocean: #f5f3ec;
 
-      /* Focus ring */
-      --focus: #1f4e5f;
-
-      /* Fonts */
+      /* Fonts (Traditional Chinese paired with Briefing editorial voices) */
       --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
       --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
       --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
 
-      /* Type scale (Dashboard) */
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      /* Shape & Style effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared Tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f1ec;
+      --warning: #9c6500;
+      --warning-soft: #fbf1da;
+      --focus: #1f4e5f;
+      --modal-backdrop: rgba(23, 24, 26, 0.56);
+      --shadow-card: 0 4px 16px rgba(31, 78, 95, 0.08);
+      --shadow-modal: 0 20px 48px rgba(23, 24, 26, 0.25);
+      --data-1-fill: rgba(31, 78, 95, 0.18);
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.2rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
-      /* Spacing scale */
+      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
-      --space-3xl: 6rem;
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -95,26 +97,19 @@
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
-
-      /* Shape & style effects */
-      --rounded: 0.25rem;
-      --rounded-lg: 0.375rem;
-      --badge-radius: 2px;
-      --section-rule: 1.5px solid var(--outline);
-      --card-border: 1px solid var(--outline-variant);
-      --heading-tracking: -0.015em;
-      --label-tracking: 0.06em;
     }
 
     /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { overflow-x: clip; margin: 0; padding: 0; }
-    body {
-      background: var(--background);
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     header { position: static !important; }
@@ -122,25 +117,25 @@
     button, input, select, textarea {
       font-family: inherit;
       font-size: inherit;
+      color: inherit;
     }
 
     :focus-visible {
-      outline: 2.5px solid var(--focus);
+      outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
 
     .page-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-xl);
       padding: var(--space-lg);
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
       overflow: hidden;
     }
     .page-grid * { min-width: 0; }
 
-    /* Briefing Dossier Header & Section Bar */
+    /* Dossier Bar & Headings */
     .dossier-bar {
       display: flex;
       flex-wrap: wrap;
@@ -160,8 +155,8 @@
     .dossier-pill {
       background: var(--primary-container);
       color: var(--on-primary-container);
-      font-family: var(--font-body);
-      font-weight: 700;
+      font-family: var(--font-label);
+      font-weight: 600;
       font-size: var(--label-size);
       letter-spacing: var(--label-tracking);
       text-transform: uppercase;
@@ -169,53 +164,50 @@
       border-radius: var(--badge-radius);
       display: inline-flex;
       align-items: center;
-      line-height: 1.2;
+      gap: var(--space-xs);
     }
     .dossier-meta {
       font-family: var(--font-label);
       font-size: var(--label-size);
       color: var(--on-surface-variant);
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
-
     .title {
       font-family: var(--font-headline);
-      font-weight: 700;
       font-size: var(--display-size);
+      font-weight: 700;
       letter-spacing: var(--heading-tracking);
       line-height: 1.15;
       color: var(--on-surface);
       margin: 0;
     }
-    .standfirst {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: var(--subhead-size);
-      color: var(--secondary);
-      margin: var(--space-sm) 0 0 0;
-      max-width: 72ch;
-      line-height: 1.55;
-    }
-
-    .section-heading {
+    .section-title {
       font-family: var(--font-headline);
-      font-weight: 700;
       font-size: var(--headline-size);
+      font-weight: 700;
       letter-spacing: var(--heading-tracking);
-      line-height: 1.2;
+      line-height: 1.25;
       color: var(--on-surface);
       margin: 0;
     }
-    .section-deck {
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      line-height: 1.5;
+      max-width: 72ch;
+    }
+    .section-lead {
       font-size: var(--body-size);
       color: var(--on-surface-variant);
       margin: var(--space-xs) 0 var(--space-md) 0;
-      max-width: 72ch;
+      max-width: 74ch;
     }
 
-    /* Quick Jump Nav */
-    .jump-nav {
+    /* Quick Jump Navigation Bar */
+    .quick-nav {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
@@ -223,34 +215,30 @@
       padding-top: var(--space-md);
       border-top: var(--card-border);
     }
-    .jump-link {
+    .nav-anchor {
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
       background: var(--surface-container-low);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--outline-subtle);
       border-radius: var(--rounded);
       color: var(--on-surface);
       text-decoration: none;
+      font-size: 0.875rem;
       font-weight: 600;
-      font-size: var(--label-size);
-      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
-    .jump-link:hover {
+    .nav-anchor:hover {
       background: var(--surface-container);
-      box-shadow: 0 0 0 1px var(--outline);
+      border-color: var(--outline);
     }
-
-    .index-num {
+    .nav-anchor .index-num {
       font-family: var(--font-label);
-      font-weight: 600;
-      font-size: var(--label-size);
       color: var(--secondary);
-      background: var(--surface-container);
-      padding: 0.125rem 0.375rem;
-      border-radius: var(--badge-radius);
+      font-size: var(--label-size);
     }
 
     /* Cards & Surfaces */
@@ -260,24 +248,37 @@
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
     }
-    .figure-card-compact {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
     }
     .aside-box {
       background: var(--surface-container);
       border-top: var(--section-rule);
-      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
       padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
     }
 
-    /* KPI Grid */
+    /* Hero KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card--gold {
+      border-top-color: var(--primary-container);
     }
     .kpi-label {
       font-family: var(--font-label);
@@ -286,62 +287,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: var(--space-xs);
     }
     .kpi-value {
       font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.35rem + 0.9vw, 2.15rem);
       font-weight: 700;
-      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.1rem);
-      font-variant-numeric: lining-nums tabular-nums;
-      color: var(--on-surface);
       line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
     }
-    .kpi-sub {
-      font-size: 0.875rem;
+    .kpi-desc {
+      font-size: 0.85rem;
       color: var(--on-surface-variant);
-      margin-top: var(--space-xs);
       line-height: 1.45;
+      margin: 0;
     }
 
-    /* Badges & Chips */
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.15rem 0.5rem;
-      border-radius: var(--rounded);
-      font-size: var(--label-size);
-      font-weight: 600;
-      line-height: 1.35;
-    }
-    .tag-amber {
-      background: var(--tertiary-tint);
-      color: var(--tertiary);
-    }
-    .tag-slate {
-      background: var(--secondary-tint);
-      color: var(--secondary);
-    }
-    .tag-pine {
-      background: var(--positive-tint);
-      color: var(--positive);
-    }
-    .tag-red {
-      background: var(--error-tint);
-      color: var(--error);
-    }
-    .tag-stone {
-      background: var(--surface-container);
-      color: var(--on-surface-variant);
-    }
-
-    /* Buttons & Controls */
+    /* Buttons & Filter Pills */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: var(--space-xs);
       min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
+      padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded);
       font-weight: 600;
       font-size: 0.875rem;
@@ -349,192 +318,129 @@
       border: 1px solid transparent;
       transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
     .btn-primary {
       background: var(--primary);
       color: var(--on-primary);
     }
-    .btn-primary:hover:not(:disabled) {
+    .btn-primary:hover {
       background: var(--secondary);
     }
     .btn-secondary {
       background: var(--surface-container-low);
       color: var(--on-surface);
-      border-color: var(--border-subtle);
+      border-color: var(--outline-subtle);
     }
-    .btn-secondary:hover:not(:disabled) {
+    .btn-secondary:hover {
       background: var(--surface-container);
+      border-color: var(--outline);
     }
-    .btn-pill {
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-pill {
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-subtle);
       background: var(--surface-container-low);
       color: var(--on-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--rounded);
-      font-weight: 600;
       font-size: 0.875rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
-    .btn-pill:hover {
+    .filter-pill:hover {
       background: var(--surface-container);
     }
-    .btn-pill[aria-pressed="true"],
-    .btn-pill.active {
+    .filter-pill[aria-pressed="true"],
+    .filter-pill.is-active {
       background: var(--primary);
       color: var(--on-primary);
       border-color: var(--primary);
     }
 
-    /* Form Controls with visible labels above */
-    .control-group {
-      display: flex;
-      flex-direction: column;
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
       gap: var(--space-xs);
-    }
-    .control-label {
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
       font-size: var(--label-size);
       font-weight: 600;
-      color: var(--on-surface);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
+      line-height: 1.4;
+      white-space: nowrap;
     }
-    .input-text, .input-select {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--rounded);
+    .tag-amber {
+      background: var(--tag-bg);
+      color: var(--tertiary);
     }
-    .input-select {
-      padding-right: var(--space-xl);
+    .tag-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-green {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-red {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .tag-mono {
+      font-family: var(--font-label);
+      background: var(--surface-container);
+      color: var(--on-surface);
     }
 
-    /* Section 1: Map & Hub Detail Layout */
-    .hub-explorer-grid {
+    /* Section 01: Global Overview Grid */
+    .overview-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
       gap: var(--space-lg);
       align-items: start;
     }
-    .filter-toolbar {
+    .map-panel {
       display: flex;
-      flex-wrap: wrap;
-      align-items: end;
+      flex-direction: column;
       gap: var(--space-md);
-      margin-bottom: var(--space-md);
     }
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .map-container {
+    #global-map {
       width: 100%;
       min-height: 360px;
+      height: 380px;
       background: var(--map-ocean);
       border: var(--card-border);
       border-radius: var(--rounded);
-      position: relative;
-      overflow: hidden;
-    }
-    .map-svg {
-      width: 100%;
-      height: 380px;
-      display: block;
-    }
-    .map-caption {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      margin-top: var(--space-sm);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
     }
     .map-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-md);
-      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
     }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-    }
-    .legend-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: var(--badge-radius);
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
       display: inline-block;
+      margin-right: var(--space-xs);
     }
 
-    /* Hub Detail Card */
-    .hub-detail-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: var(--space-sm);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--section-rule);
-      margin-bottom: var(--space-md);
-    }
-    .hub-title {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 700;
-      margin: 0;
-    }
-    .hub-kv-list {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-md);
-      margin: 0;
-    }
-    .hub-kv-item {
-      border-bottom: var(--card-border);
-      padding-bottom: var(--space-sm);
-    }
-    .hub-kv-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .hub-kv-term {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--secondary);
-      margin-bottom: var(--space-xs);
-    }
-    .hub-kv-desc {
-      margin: 0;
-      font-size: 0.9375rem;
-      line-height: 1.55;
-    }
-
-    /* Charts & Comparison Table */
-    .two-col-charts {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-      gap: var(--space-lg);
-      margin-top: var(--space-lg);
-    }
-    .chart-box {
-      position: relative;
-      min-height: 320px;
-      width: 100%;
-    }
-
+    /* Regulation Comparison Table */
     .table-wrap {
       overflow-x: auto;
       border: var(--card-border);
@@ -544,8 +450,8 @@
     table.dossier-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.875rem;
       text-align: left;
+      font-size: 0.875rem;
     }
     table.dossier-table thead th {
       background: var(--surface-container);
@@ -557,323 +463,495 @@
       color: var(--on-surface);
       white-space: nowrap;
     }
-    table.dossier-table tbody td {
-      padding: var(--space-sm) var(--space-md);
+    table.dossier-table tbody tr {
       border-bottom: var(--card-border);
-      vertical-align: top;
-      line-height: 1.5;
-    }
-    table.dossier-table tbody tr:hover {
-      background: var(--surface-container);
-    }
-    table.dossier-table tbody tr.row-selected {
-      background: var(--secondary-tint);
-    }
-    .sort-btn {
-      background: transparent;
-      border: none;
-      color: inherit;
-      font: inherit;
-      font-weight: 700;
+      transition: background-color var(--dur-micro) var(--ease-out);
       cursor: pointer;
-      display: inline-flex;
+    }
+    table.dossier-table tbody tr:last-child {
+      border-bottom: none;
+    }
+    table.dossier-table tbody tr:hover,
+    table.dossier-table tbody tr.is-selected {
+      background: var(--secondary-soft);
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .jurisdiction-name {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
       align-items: center;
       gap: var(--space-xs);
-      padding: 0;
-      min-height: 32px;
+    }
+    .jurisdiction-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
     }
 
-    /* Section 2: Tech Trends & Timeline */
-    .trends-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    /* Section 02: 2025-2028 Milestones */
+    .milestone-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .year-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Swimlane Timeline Matrix */
+    .timeline-matrix-card {
       margin-bottom: var(--space-lg);
     }
-    .timeline-list {
+    .swimlane-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
-      gap: var(--space-md);
+      grid-template-columns: 120px repeat(4, minmax(0, 1fr));
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
     }
-    .timeline-item {
+    .swimlane-head {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      border-bottom: var(--card-border);
+      border-right: var(--card-border);
+    }
+    .swimlane-head:last-child { border-right: none; }
+    .swimlane-country {
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: 0.875rem;
       background: var(--surface-container-low);
-      border: var(--card-border);
-      border-left: 3px solid var(--secondary);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      border-right: var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .swimlane-cell {
+      padding: var(--space-sm);
+      border-bottom: var(--card-border);
+      border-right: var(--card-border);
+      background: var(--surface-container-low);
       display: flex;
       flex-direction: column;
       gap: var(--space-xs);
+      min-height: 68px;
     }
-    .timeline-item.milestone-2026 {
+    .swimlane-cell:nth-child(5n) { border-right: none; }
+    .swimlane-cell.is-dimmed {
+      opacity: 0.35;
+      background: var(--background);
+    }
+    .milestone-chip {
+      text-align: left;
+      width: 100%;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--secondary);
+      background: var(--background);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .milestone-chip:hover {
+      background: var(--secondary-soft);
+      transform: translateY(-1px);
+    }
+    .milestone-chip--gold { border-left-color: var(--data-2); }
+    .milestone-chip--green { border-left-color: var(--data-3); }
+    .milestone-chip--red { border-left-color: var(--data-4); }
+    .milestone-chip-date {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--secondary);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Accordion Cards for Each of the 7 Jurisdictions */
+    .accordion-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .country-accordion {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .country-accordion.is-open {
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-card);
+    }
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: none;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      min-height: 64px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .accordion-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .accordion-subtitle {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .accordion-head-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .accordion-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      color: var(--on-surface-variant);
+    }
+    .country-accordion.is-open .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--secondary);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-lg);
+      border-top: var(--card-border);
+      background: var(--background);
+    }
+    .country-accordion.is-open .accordion-body {
+      display: block;
+    }
+    .country-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .detail-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .detail-block h4 {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+    }
+    .law-list, .obligation-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+    }
+    .timeline-vertical {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border-left: 3px solid var(--secondary);
+    }
+    .timeline-item.is-highlighted {
+      background: var(--warning-soft);
       border-left-color: var(--data-2);
-    }
-    .timeline-item.milestone-future {
-      border-left-color: var(--data-4);
     }
     .timeline-date {
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 600;
       color: var(--secondary);
-      font-variant-numeric: tabular-nums;
     }
 
-    /* Section 3: Agent vs Assistant Matrix & Archetypes */
-    .matrix-layout {
+    /* Section 03: 8 Risk Assessment Factors & Interactive Simulator */
+    .risk-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
       gap: var(--space-lg);
       align-items: start;
     }
-    .quadrant-board {
+    .dimension-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-sm);
-      background: var(--surface-container);
-      padding: var(--space-md);
-      border-radius: var(--rounded-lg);
-      border: var(--card-border);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
     }
-    .quadrant-cell {
+    .dimension-card {
       background: var(--surface-container-low);
       border: var(--card-border);
-      border-radius: var(--rounded);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
       padding: var(--space-md);
-      cursor: pointer;
-      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dimension-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+    }
+    .dimension-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .factor-control {
       display: flex;
       flex-direction: column;
       gap: var(--space-xs);
-      min-height: 148px;
-      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
-    .quadrant-cell:hover {
-      background: var(--surface-container);
-    }
-    .quadrant-cell.active {
-      box-shadow: 0 0 0 2px var(--secondary);
-      background: var(--secondary-tint);
-    }
-    .quadrant-axis-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: var(--space-xs);
-    }
-    .archetype-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-      gap: var(--space-md);
-      margin-top: var(--space-lg);
-    }
-    .archetype-card {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-    .archetype-card.selected {
-      box-shadow: 0 0 0 2px var(--secondary);
-    }
-
-    /* Section 4: 8-Factor Risk Engine */
-    .risk-engine-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-    .factor-card {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-      margin-bottom: var(--space-sm);
-    }
-    .factor-header {
+    .factor-label-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: var(--space-sm);
-      margin-bottom: var(--space-xs);
     }
-    .factor-title {
-      font-weight: 700;
-      font-size: 0.9375rem;
+    .factor-label {
+      font-size: 0.875rem;
+      font-weight: 600;
       color: var(--on-surface);
     }
     .factor-score-pill {
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 600;
-      padding: 0.125rem 0.5rem;
-      border-radius: var(--badge-radius);
-      background: var(--surface-container);
       color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
     }
-    .factor-options {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-xs);
-      margin-top: var(--space-sm);
+    .factor-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.4;
     }
-    .factor-opt-btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--rounded);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      font-size: 0.8125rem;
-      font-weight: 500;
+    input[type="range"].risk-slider {
+      width: 100%;
+      accent-color: var(--secondary);
       cursor: pointer;
-      text-align: left;
-      line-height: 1.3;
-      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-    }
-    .factor-opt-btn:hover {
-      background: var(--surface-container);
-    }
-    .factor-opt-btn.selected {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-      font-weight: 600;
+      height: 24px;
     }
 
-    .market-check-grid {
+    .risk-output-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .risk-score-banner {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-sm);
-      margin-top: var(--space-xs);
-    }
-    .market-toggle {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--rounded);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      font-weight: 600;
-      font-size: 0.875rem;
-      cursor: pointer;
-    }
-    .market-toggle.active {
-      background: var(--secondary);
-      color: var(--on-primary);
-      border-color: var(--secondary);
-    }
-
-    .risk-summary-banner {
-      padding: var(--space-md);
-      border-radius: var(--rounded);
-      border-left: 4px solid var(--secondary);
-      background: var(--surface-container);
-      display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+    }
+    .risk-score-banner.tier-high { border-left-color: var(--data-4); background: var(--error-soft); }
+    .risk-score-banner.tier-mid { border-left-color: var(--data-2); background: var(--warning-soft); }
+    .risk-score-banner.tier-low { border-left-color: var(--data-3); background: var(--positive-soft); }
+    .risk-big-num {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    #risk-radar-wrap {
+      min-height: 300px;
+      height: 300px;
+      position: relative;
+    }
+    .action-checklist {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+    }
+
+    /* Section 04: AI Assistant vs AI Agent Matrix */
+    .matrix-summary-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-md);
       margin-bottom: var(--space-md);
     }
-    .risk-summary-banner.level-low { border-left-color: var(--positive); background: var(--positive-tint); }
-    .risk-summary-banner.level-medium { border-left-color: var(--data-2); background: var(--warning-tint); }
-    .risk-summary-banner.level-high { border-left-color: var(--data-4); background: var(--error-tint); }
-    .risk-summary-banner.level-critical { border-left-color: var(--error); background: var(--error-tint); }
-
-    .compliance-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
+    .archetype-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
     }
-    .compliance-list li {
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container);
-      border-radius: var(--rounded);
-      border-left: 3px solid var(--secondary);
-      font-size: 0.875rem;
-      line-height: 1.5;
+    .archetype-card--agent {
+      border-top: 3px solid var(--primary-container);
+    }
+    .archetype-card--assistant {
+      border-top: 3px solid var(--data-context);
+    }
+    .archetype-card h3 {
+      margin: var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
     }
 
-    .saved-scenarios-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
+    /* Sub-Layer Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      display: none;
       align-items: center;
-      margin-top: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: var(--card-border);
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 1000;
     }
-    .scenario-chip {
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-dialog {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-modal);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-subtle);
+      background: var(--surface-container-low);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
+      justify-content: center;
+    }
+    .modal-close:hover {
       background: var(--surface-container);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--rounded);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .scenario-chip.active {
-      background: var(--secondary-tint);
-      border-color: var(--secondary);
-      color: var(--secondary);
     }
 
-    .inline-status {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--positive);
-      margin-top: var(--space-xs);
-      min-height: 1.25rem;
-    }
-
-    /* Container queries */
+    /* Container queries & Responsive breakpoints */
     .card-wrapper { container-type: inline-size; }
     @container (max-width: 520px) {
-      .factor-options {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .country-detail-grid { grid-template-columns: 1fr; }
+      .dimension-grid { grid-template-columns: 1fr; }
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .hub-explorer-grid,
-      .two-col-charts,
-      .matrix-layout,
-      .risk-engine-layout {
-        grid-template-columns: minmax(0, 1fr);
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .risk-layout { grid-template-columns: 1fr; }
+      .risk-output-panel { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .swimlane-grid {
+        grid-template-columns: 1fr;
       }
+      .swimlane-head { display: none; }
+      .swimlane-country {
+        background: var(--surface-container);
+        border-top: var(--section-rule);
+      }
+      .swimlane-cell {
+        border-right: none;
+        min-height: auto;
+      }
+      .matrix-summary-cards { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .page-grid {
-        grid-template-columns: minmax(0, 1fr);
-        padding: var(--space-md);
-        gap: var(--space-lg);
-      }
-      .quadrant-board {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .factor-options {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .figure-card {
-        padding: var(--space-md);
-      }
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .dimension-grid { grid-template-columns: 1fr; }
+      .country-detail-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: var(--space-xs); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -886,1596 +964,1293 @@
   </style>
 </head>
 <body>
-  <main class="page-grid">
-    <!-- HEADER / MASTHEAD -->
-    <header>
+  <div class="page-grid">
+
+    <!-- HEADER & TOP KPI OVERVIEW -->
+    <header class="figure-card">
       <div class="dossier-bar">
         <div class="dossier-bar-left">
-          <span class="dossier-pill">GLOBAL AI DOSSIER 2025–2026</span>
-          <span class="dossier-meta">7 JURISDICTIONS · AI 2.0 RISK ENGINE · CORPORATE COMPLIANCE</span>
+          <span class="dossier-pill">BRIEFING · GLOBAL AI DOSSIER</span>
+          <span class="dossier-meta">7 大司法管轄區 · 2025–2028 法規路線與風險治理全景 · 2026 年 11 月更新</span>
         </div>
-        <span class="dossier-meta">資料基準：2026 年 11 月</span>
+        <span class="tag tag-mono">繁體中文（台灣）</span>
       </div>
-      <h1 class="title">全球七大樞紐人工智慧法規監理趨勢與 AI 2.0 企業風險評估儀表板</h1>
+
+      <h1 class="title">全球 AI 法規治理與風險評估框架儀表板（2025–2028）</h1>
       <p class="standfirst">
-        全面整合美國、歐盟、台灣、日本、新加坡、中國與韓國於 2025–2026 年的立法與監理框架，並深度結合 AI 2.0 八大風險因子評估機制、AI Agent vs. AI Assistant 應用分類矩陣與樣態風險盤點架構。
+        從原生多模態模型（GPT-5、Claude 4、Gemini 2.0）與自主 AI Agent（MCP／A2A）崛起出發，綜整美、歐、台、日、星、中、韓七大樞紐立法脈絡、2025–2028 年合規里程碑，以及八大風險因子與代理治理矩陣。
       </p>
 
-      <nav class="jump-nav" aria-label="儀表板快速導覽">
-        <a class="jump-link" href="#sec-hubs"><span class="index-num">01</span>七大樞紐法規與跨國對比</a>
-        <a class="jump-link" href="#sec-trends"><span class="index-num">02</span>AI 技術趨勢與 2025–2028 時間軸</a>
-        <a class="jump-link" href="#sec-matrix"><span class="index-num">03</span>Agent vs. Assistant 分類矩陣與樣態盤點</a>
-        <a class="jump-link" href="#sec-risk"><span class="index-num">04</span>AI 2.0 八大因子互動風險評估工具</a>
+      <nav class="quick-nav" aria-label="章節快速導覽">
+        <button type="button" class="nav-anchor" onclick="scrollToSection('sec-overview')">
+          <span class="index-num">01</span> 全球七大樞紐法規總覽
+        </button>
+        <button type="button" class="nav-anchor" onclick="scrollToSection('sec-milestones')">
+          <span class="index-num">02</span> 2025–2028 全球立法與監理里程碑
+        </button>
+        <button type="button" class="nav-anchor" onclick="scrollToSection('sec-risk-factors')">
+          <span class="index-num">03</span> 八大 AI 風險評估因子與模擬器
+        </button>
+        <button type="button" class="nav-anchor" onclick="scrollToSection('sec-agent-matrix')">
+          <span class="index-num">04</span> AI Assistant vs. AI Agent 治理矩陣
+        </button>
       </nav>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-card--gold">
+          <div class="kpi-label"><span>關鍵司法管轄區</span><span>7 HUBS</span></div>
+          <div class="kpi-value">07</div>
+          <p class="kpi-desc">歐盟、美國、台灣、日本、新加坡、中國、韓國，呈現四類監理分流架構。</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>台韓專法正式施行</span><span>2026.01</span></div>
+          <div class="kpi-value">1/16 · 1/22</div>
+          <p class="kpi-desc">台灣《AI 基本法》1/16 施行（兩年作用法調適期）；韓國《AI 基本法》1/22 生效成全球第二部專法。</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>企業核心業務導入率</span><span>AI INDEX 2026</span></div>
+          <div class="kpi-value">72%+</div>
+          <p class="kpi-desc">企業導入生成式 AI 與 SLM 突破七成，治理、資安與合規成為策略基礎設施核心。</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>中國三軌合規備案量</span><span>2026.08</span></div>
+          <div class="kpi-value">1,112 款</div>
+          <p class="kpi-desc">累計完成 1,112 款大模型備案與 731 款應用登記，並施行 AI 標識與擬人化互動規範。</p>
+        </div>
+      </div>
     </header>
 
-    <!-- TOP-LINE KPI SUMMARY -->
-    <section aria-label="核心摘要指標">
-      <div class="kpi-grid">
-        <article class="figure-card-compact">
-          <div class="kpi-label"><span>涵蓋關鍵經濟體</span><span class="tag tag-slate">全球版圖</span></div>
-          <div class="kpi-value">7 大樞紐</div>
-          <p class="kpi-sub">美、歐、台、日、星、中、韓形成「風險專法、創新基本法、三軌備案、軟性治理」四大監理典範。</p>
-        </article>
-        <article class="figure-card-compact">
-          <div class="kpi-label"><span>東亞雙法正式施行</span><span class="tag tag-amber">2026.01</span></div>
-          <div class="kpi-value">台 1/16 · 韓 1/22</div>
-          <p class="kpi-sub">台灣《AI 基本法》與韓國《AI 基本法》（全球第二部 AI 專法）同於 2026 年 1 月正式施行。</p>
-        </article>
-        <article class="figure-card-compact">
-          <div class="kpi-label"><span>企業核心導入率</span><span class="tag tag-pine">企業落地</span></div>
-          <div class="kpi-value">&gt; 72%</div>
-          <p class="kpi-sub">超過 72% 企業已在核心業務導入生成式 AI，治理重心正從對話助理轉向自主 AI Agent。</p>
-        </article>
-        <article class="figure-card-compact">
-          <div class="kpi-label"><span>中國大模型備案規模</span><span class="tag tag-red">三軌合規</span></div>
-          <div class="kpi-value">1,112+ 款</div>
-          <p class="kpi-sub">截至 2026 年 8 月完成逾 1,112 款大模型備案與 731 款應用登記，並全面施行生成內容標識。</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION 01: 7 HUBS MAP, DETAIL DOSSIER & COMPARISON -->
-    <section id="sec-hubs">
+    <!-- SECTION 01: GLOBAL REGULATION OVERVIEW -->
+    <section id="sec-overview" aria-labelledby="heading-overview">
       <div class="dossier-bar">
         <div class="dossier-bar-left">
           <span class="dossier-pill">SECTION 01</span>
-          <span class="dossier-meta">GLOBAL REGULATORY LANDSCAPE · 7 HUBS</span>
+          <span class="dossier-meta">GLOBAL REGULATION OVERVIEW · 7 JURISDICTIONS</span>
         </div>
-        <span class="dossier-meta">互動地圖與跨國法規對比</span>
+        <span class="dossier-meta">點擊地圖節點或列表即可聚焦管轄區檔案</span>
       </div>
-      <h2 class="section-heading">全球七大樞紐人工智慧法規地緣分布與監理光譜</h2>
-      <p class="section-deck">
-        篩選監理模式或點擊地圖／樞紐按鈕，檢視各司法管轄區 2025–2026 年最新法規進度、主管機關、Agent／GPAI 特別義務與企業合規衝擊。
+      <h2 id="heading-overview" class="section-title">全球七大樞紐 AI 法規與監理路線總覽</h2>
+      <p class="section-lead">
+        2025 至 2026 年間，全球 AI 監理正式從原則宣示進入執法落地。可依監理路線篩選七大經濟體，並於右側比較矩陣檢視各國主管機關、核心法規與關鍵義務。
       </p>
 
-      <div class="filter-toolbar">
-        <div class="control-group">
-          <label class="control-label" for="regime-filter">依監理典範篩選樞紐</label>
-          <select id="regime-filter" class="input-select" onchange="filterRegime(this.value)">
-            <option value="all">全部七大樞紐（顯示全部）</option>
-            <option value="risk-law">風險分級專法（歐盟、韓國）</option>
-            <option value="basic-act">基本法與創新導向（台灣、日本）</option>
-            <option value="soft-agent">軟性架構與 Agent 評測（新加坡）</option>
-            <option value="federal-state">聯邦與州雙軌拉鋸（美國）</option>
-            <option value="three-track">三軌備案與強內容監管（中國）</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <span class="control-label">快速切換樞紐檔案</span>
-          <div class="pill-row" id="hub-selector-pills"></div>
-        </div>
+      <div class="filter-row" role="group" aria-label="監理路線篩選">
+        <button type="button" class="filter-pill is-active" data-regime="all" onclick="filterRegime('all', this)">全部管轄區 (7)</button>
+        <button type="button" class="filter-pill" data-regime="risk-hard" onclick="filterRegime('risk-hard', this)">風險分級專法（歐盟／韓國）</button>
+        <button type="button" class="filter-pill" data-regime="basic-law" onclick="filterRegime('basic-law', this)">基本法與創新推進（台灣／日本）</button>
+        <button type="button" class="filter-pill" data-regime="dual-track" onclick="filterRegime('dual-track', this)">雙軌競合與事前備案（美國／中國）</button>
+        <button type="button" class="filter-pill" data-regime="soft-eval" onclick="filterRegime('soft-eval', this)">軟性標準與 Agent 評測（新加坡）</button>
       </div>
 
-      <div class="hub-explorer-grid">
-        <!-- Map Panel -->
-        <div class="figure-card">
-          <div class="kpi-label">
-            <span>全球七大 AI 監理樞紐向量地圖</span>
-            <span class="dossier-meta" id="map-status-text">點擊地圖國家或標記點以檢視檔案</span>
+      <div class="overview-grid">
+        <div class="figure-card map-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:1.1rem;">七大 AI 治理樞紐空間分布</h3>
+            <span class="tag tag-mono">Natural Earth Vector</span>
           </div>
-          <div id="world-map-wrap" class="map-container" style="min-height: 360px;">
-            <svg id="world-map-svg" class="map-svg" role="img" aria-label="全球七大 AI 法規樞紐地圖"></svg>
+          <div id="global-map" role="region" aria-label="全球七大 AI 治理樞紐向量地圖"></div>
+          <div class="map-legend">
+            <span><i class="legend-dot" style="background: var(--data-1);"></i>風險分級專法</span>
+            <span><i class="legend-dot" style="background: var(--data-3);"></i>基本法與創新促進</span>
+            <span><i class="legend-dot" style="background: var(--data-4);"></i>雙軌／事前備案執法</span>
+            <span><i class="legend-dot" style="background: var(--data-2);"></i>軟性標準與評測工具</span>
           </div>
-          <div class="map-caption">
-            <div class="map-legend">
-              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>風險專法／聯邦州雙軌</span>
-              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span>創新推進／軟性治理</span>
-              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-4);"></span>強備案／標識監管</span>
-              <span class="legend-item"><span class="legend-swatch" style="background: var(--primary-container);"></span>目前選取樞紐</span>
-            </div>
-            <span>地理邊界：Natural Earth 50m（Public Domain）</span>
+          <div id="map-focus-summary" class="aside-box" aria-live="polite">
+            <!-- Populated dynamically by JS -->
           </div>
         </div>
 
-        <!-- Adjacent Hub Detail Dossier -->
-        <article class="figure-card" id="hub-detail-panel" aria-live="polite"></article>
-      </div>
-
-      <!-- Charts & Comparison Table -->
-      <div class="two-col-charts">
-        <div class="figure-card">
-          <div class="kpi-label">
-            <span>監理義務強度結構比較</span>
-            <span class="tag tag-stone">依公開法規整理</span>
-          </div>
-          <h3 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">七大樞紐四維監理強度指數（1–5 級）</h3>
-          <p style="margin: 0 0 var(--space-md) 0; font-size: 0.875rem; color: var(--on-surface-variant);">
-            比較法規強制約束力、高風險／Agent 專項規範、模型備案／透明度揭露與深偽水印標識要求。
-          </p>
-          <div class="chart-box" style="min-height: 320px;">
-            <canvas id="hub-comparison-chart"></canvas>
-          </div>
-        </div>
-
-        <div class="figure-card">
-          <div class="kpi-label">
-            <span>跨國法規核心欄位比較表</span>
-            <span class="dossier-meta">點擊欄位標題排序 · 點擊列切換詳情</span>
-          </div>
-          <div class="table-wrap">
-            <table class="dossier-table" id="hub-comparison-table">
-              <thead>
-                <tr>
-                  <th><button type="button" class="sort-btn" onclick="sortHubTable('name')">樞紐 ↕</button></th>
-                  <th><button type="button" class="sort-btn" onclick="sortHubTable('effectiveDate')">關鍵生效節點 ↕</button></th>
-                  <th>核心法案與主管架構</th>
-                  <th><button type="button" class="sort-btn" onclick="sortHubTable('strictness')">強制力 ↕</button></th>
-                  <th>Agent / GPAI / 標識重點</th>
-                </tr>
-              </thead>
-              <tbody id="hub-table-body"></tbody>
-            </table>
-          </div>
+        <div class="table-wrap">
+          <table class="dossier-table" aria-label="全球七大司法管轄區 AI 法規比較表">
+            <thead>
+              <tr>
+                <th>司法管轄區</th>
+                <th>監理模式與主管架構</th>
+                <th>核心法規／架構</th>
+                <th>關鍵時點</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="overview-table-body">
+              <!-- Populated dynamically by JS -->
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 02: TECH PARADIGM SHIFT & 2025-2028 TIMELINE -->
-    <section id="sec-trends">
+    <!-- SECTION 02: 2025-2028 GLOBAL LEGISLATIVE & REGULATORY MILESTONES -->
+    <section id="sec-milestones" aria-labelledby="heading-milestones">
       <div class="dossier-bar">
         <div class="dossier-bar-left">
           <span class="dossier-pill">SECTION 02</span>
-          <span class="dossier-meta">TECHNOLOGY DRIVERS &amp; REGULATORY TIMELINE</span>
+          <span class="dossier-meta">2025–2028 REGULATORY ROADMAP · INTERACTIVE EXPLORER</span>
         </div>
-        <span class="dossier-meta">技術趨勢與立法時程連動</span>
+        <span class="dossier-meta">支援年份篩選、跨國泳道矩陣與各國展開／子層檔案視窗</span>
       </div>
-      <h2 class="section-heading">AI 技術典範轉移與 2025–2028 全球監理里程碑</h2>
-      <p class="section-deck">
-        當前沿模型邁向原生多模態與自主 AI Agent，各國法規正從「單純模型規範」快速延伸至「高自主系統控管、緊急切斷與生成內容標識」。
+      <h2 id="heading-milestones" class="section-title">2025–2028 全球立法與監理里程碑</h2>
+      <p class="section-lead">
+        檢視 2025 年禁用／備案落地、2026 年台韓基本法與 Agent 框架上路，乃至 2027–2028 年歐盟高風險 AI 過渡期屆滿與台灣作用法調適完成之完整路徑。點擊任一國家列即可展開詳細摘要、法案名稱、時程日期與合規義務，或開啟「完整檔案子層視窗」。
       </p>
 
-      <div class="trends-grid">
-        <article class="figure-card-compact">
-          <div class="kpi-label"><span class="index-num">TREND 01</span><span class="tag tag-slate">原生多模態</span></div>
-          <h3 style="margin: var(--space-xs) 0; font-size: var(--subhead-size);">跨模態統一預訓練</h3>
-          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
-            GPT-5、Claude 4、Gemini 2.0 摒棄後掛編碼器，從預訓練統合文字、影像、語音與程式碼，SWE-bench 等軟體工程基準表現逼近滿分。
-          </p>
-        </article>
-        <article class="figure-card-compact">
-          <div class="kpi-label"><span class="index-num">TREND 02</span><span class="tag tag-amber">自主 AI Agent</span></div>
-          <h3 style="margin: var(--space-xs) 0; font-size: var(--subhead-size);">MCP 與 A2A 端到端協作</h3>
-          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
-            AI 正從對話軟體轉型為可跨系統操作與自我除錯的自主 Agent，直接催生新加坡 Agentic AI 治理架構與加州 Kill Switch 要求。
-          </p>
-        </article>
-        <article class="figure-card-compact">
-          <div class="kpi-label"><span class="index-num">TREND 03</span><span class="tag tag-pine">美中競合與開源</span></div>
-          <h3 style="margin: var(--space-xs) 0; font-size: var(--subhead-size);">三強鼎立與開源推理突破</h3>
-          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
-            Stanford HAI 2026 報告指出前沿呈現 Anthropic、OpenAI、Google 三強鼎立；DeepSeek-R1 等開源推理模型大幅縮小美中效能差距。
-          </p>
-        </article>
-        <article class="figure-card-compact">
-          <div class="kpi-label"><span class="index-num">TREND 04</span><span class="tag tag-stone">企業策略基建</span></div>
-          <h3 style="margin: var(--space-xs) 0; font-size: var(--subhead-size);">SLM 與合成資料降低維運門檻</h3>
-          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
-            AI 已從實驗技術躍升為策略基礎設施，小型高效率語言模型（SLM）結合合成資料成為金融與高科技業兼顧資安與成本的首選。
-          </p>
-        </article>
+      <div class="milestone-controls">
+        <div class="year-tabs" role="group" aria-label="里程碑年份篩選">
+          <button type="button" class="filter-pill is-active" data-year="all" onclick="filterMilestoneYear('all', this)">全部年份 (2025–2028)</button>
+          <button type="button" class="filter-pill" data-year="2025" onclick="filterMilestoneYear('2025', this)">2025 啟動年</button>
+          <button type="button" class="filter-pill" data-year="2026" onclick="filterMilestoneYear('2026', this)">2026 施行與轉向</button>
+          <button type="button" class="filter-pill" data-year="2027" onclick="filterMilestoneYear('2027', this)">2027 過渡與調適</button>
+          <button type="button" class="filter-pill" data-year="2028" onclick="filterMilestoneYear('2028', this)">2028 全面落地</button>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllAccordions(true)">全部展開</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllAccordions(false)">全部收合</button>
+        </div>
       </div>
 
-      <div class="figure-card">
-        <div class="filter-toolbar" style="justify-content: space-between; margin-bottom: var(--space-md);">
-          <div>
-            <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">2025–2028 全球立法與監理里程碑</h3>
-            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">依年度階段篩選關鍵法規生效與修法動向。</p>
-          </div>
-          <div class="pill-row" role="group" aria-label="時間軸年度篩選">
-            <button type="button" class="btn-pill active" data-year="all" onclick="filterTimeline('all', this)">全部時程</button>
-            <button type="button" class="btn-pill" data-year="2025" onclick="filterTimeline('2025', this)">2025 奠基與啟動</button>
-            <button type="button" class="btn-pill" data-year="2026" onclick="filterTimeline('2026', this)">2026 全面施行與 Agent 新規</button>
-            <button type="button" class="btn-pill" data-year="2027+" onclick="filterTimeline('2027+', this)">2027–2028 過渡屆滿</button>
-          </div>
+      <!-- 2025-2028 Cross-Country Swimlane Matrix -->
+      <div class="figure-card timeline-matrix-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3 style="margin:0; font-family:var(--font-headline); font-size:1.1rem;">跨國監理時程泳道矩陣（點擊事件標籤開啟該國檔案）</h3>
+          <span class="tag tag-slate" id="active-year-label">顯示：2025–2028 全區間</span>
         </div>
-        <div class="timeline-list" id="timeline-container"></div>
+        <div id="swimlane-container" class="swimlane-grid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 7-Country Click-to-Expand Accordions -->
+      <div id="accordion-container" class="accordion-stack card-wrapper">
+        <!-- Populated dynamically by JS -->
       </div>
     </section>
 
-    <!-- SECTION 03: AI AGENT VS AI ASSISTANT MATRIX & ARCHETYPE RISK -->
-    <section id="sec-matrix">
+    <!-- SECTION 03: 8 RISK ASSESSMENT FACTORS & INTERACTIVE EVALUATOR -->
+    <section id="sec-risk-factors" aria-labelledby="heading-risk-factors">
       <div class="dossier-bar">
         <div class="dossier-bar-left">
           <span class="dossier-pill">SECTION 03</span>
-          <span class="dossier-meta">AI 2.0 APPLICATION CLASSIFICATION &amp; AGENT INVENTORY</span>
+          <span class="dossier-meta">8 RISK ASSESSMENT FACTORS · INTERACTIVE SIMULATOR</span>
         </div>
-        <span class="dossier-meta">Agent vs. Assistant 矩陣與樣態盤點</span>
+        <span class="dossier-meta">四大構面 × 八項評估因子 · 即時風險等級與合規處方演算</span>
       </div>
-      <h2 class="section-heading">AI Agent vs. AI Assistant 應用分類矩陣與樣態風險盤點</h2>
-      <p class="section-deck">
-        企業導入 AI 2.0 應用的首要治理步驟，在於區分「受人工主導之輔助工具（Assistant）」與「具備環境互動及決策執行能力之自主代理（Agent）」，並針對不同樣態進行風險盤點。
+      <h2 id="heading-risk-factors" class="section-title">AI 風險評估框架：八大評估因子與企業情境模擬器</h2>
+      <p class="section-lead">
+        結合台灣《AI 風險分類框架》、歐盟風險分級與新加坡《自主 AI Agent 治理架構》，將 AI 系統風險拆解為「AI 自主性」、「模型合規性」、「資料敏感度」與「營運環境」四大構面共八項評估因子。可載入預設情境或調整滑桿，即時計算系統風險等級與跨國合規義務。
       </p>
 
-      <div class="matrix-layout">
-        <!-- 4-Quadrant Classification Matrix -->
-        <div class="figure-card">
-          <div class="kpi-label">
-            <span>互動式 2×2 應用分類矩陣</span>
-            <span class="tag tag-slate">點擊象限檢視管控重點</span>
-          </div>
-          <div class="quadrant-axis-label">
-            <span>↑ 縱軸：AI 自主性與執行權限（Autonomy &amp; Action Scope）</span>
-            <span>橫軸：系統耦合度與環境權限 →</span>
-          </div>
-          <div class="quadrant-board" id="quadrant-board">
-            <button type="button" class="quadrant-cell" data-quad="q3" onclick="selectQuadrant('q3')">
-              <span class="tag tag-amber">Q3 · 受控工作流 Agent</span>
-              <strong>高自主性 × 隔離沙盒環境</strong>
-              <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">
-                自動拆解步驟並執行有限任務（如自動化客服分類、RPA+LLM 對帳），透過沙盒限制外部影響。
-              </span>
-            </button>
-            <button type="button" class="quadrant-cell active" data-quad="q4" onclick="selectQuadrant('q4')">
-              <span class="tag tag-red">Q4 · 跨系統自主 Multi-Agent</span>
-              <strong>高度自主 × 生產系統讀寫</strong>
-              <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">
-                透過 MCP / A2A 跨系統呼叫 API、執行交易、變更設定或長期擬人互動，風險連鎖效應最高。
-              </span>
-            </button>
-            <button type="button" class="quadrant-cell" data-quad="q1" onclick="selectQuadrant('q1')">
-              <span class="tag tag-pine">Q1 · 個人生產力 Assistant</span>
-              <strong>低自主性 × 單機／隔離對話</strong>
-              <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">
-                人工逐次輸入提示，產出摘要、翻譯或文案草稿；無系統寫入權限，由使用者負最終決定權。
-              </span>
-            </button>
-            <button type="button" class="quadrant-cell" data-quad="q2" onclick="selectQuadrant('q2')">
-              <span class="tag tag-slate">Q2 · 領域協作 Copilot</span>
-              <strong>中度輔助 × 企業知識庫唯讀</strong>
-              <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">
-                結合 RAG 檢索內部文件、程式建議或法務初審，具備跨資料源讀取但維持 Human-in-the-Loop。
-              </span>
-            </button>
-          </div>
-
-          <div class="aside-box" style="margin-top: var(--space-md);" id="quadrant-detail-box" aria-live="polite"></div>
-        </div>
-
-        <!-- Assistant vs Agent Structured Comparison -->
-        <div class="figure-card">
-          <div class="kpi-label">
-            <span>AI Assistant 與 AI Agent 治理邊界對照</span>
-            <span class="tag tag-stone">新加坡 Agentic 架構參照</span>
-          </div>
-          <div class="table-wrap">
-            <table class="dossier-table">
-              <thead>
-                <tr>
-                  <th>評估構面</th>
-                  <th>AI Assistant（輔助型）</th>
-                  <th>AI Agent（自主代理型）</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>決策主導權</strong></td>
-                  <td>Human-in-the-Loop：每步驟由人觸發並覆核採納。</td>
-                  <td>Human-on/out-of-the-Loop：自主規劃子任務與呼叫工具。</td>
-                </tr>
-                <tr>
-                  <td><strong>介面與權限</strong></td>
-                  <td>純輸出建議或唯讀檢索（Read-only）。</td>
-                  <td>具備讀寫、交易、API / MCP / A2A 跨系統執行權限。</td>
-                </tr>
-                <tr>
-                  <td><strong>運作環境</strong></td>
-                  <td>對話視窗與無狀態（Stateless）或短上下文。</td>
-                  <td>具長期記憶、持續狀態與真實生產環境耦合。</td>
-                </tr>
-                <tr>
-                  <td><strong>核心風險樣態</strong></td>
-                  <td>幻覺誤導、機密提示詞外洩（Shadow AI）。</td>
-                  <td>越權操作、提示詞注入劫持、多代理連鎖失效（Cascading Failure）。</td>
-                </tr>
-                <tr>
-                  <td><strong>對應法規焦點</strong></td>
-                  <td>個資隱私、著作權揭露、AI 生成標識。</td>
-                  <td>新加坡 Agentic 四大維度、加州 Kill Switch、歐盟／韓國高風險與事故監測。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="aside-box" style="margin-top: var(--space-md);">
-            <div class="hub-kv-term">新加坡 IMDA《自主 AI Agent 治理架構》(v1.5, 2026) 四大核心要求</div>
-            <p class="hub-kv-desc">
-              針對 Agent 自主權與連鎖效應，要求企業盤點：<strong>(1) 事先風險評估與邊界定義</strong>、<strong>(2) 行動權限最小化與工具沙盒隔離</strong>、<strong>(3) 執行可觀測性與即時人工中斷（Human Override）</strong>，以及 <strong>(4) 跨代理互動責任歸屬</strong>。
-            </p>
-          </div>
-        </div>
+      <div class="filter-row" role="group" aria-label="載入預設評估情境">
+        <span class="dossier-meta" style="margin-right:var(--space-xs);">快速載入情境：</span>
+        <button type="button" class="filter-pill is-active" data-preset="rag" onclick="applyRiskPreset('rag', this)">情境 A：企業內部知識助理（SLM / RAG）</button>
+        <button type="button" class="filter-pill" data-preset="agent" onclick="applyRiskPreset('agent', this)">情境 B：跨境自主客服與交易 Agent（MCP / A2A）</button>
+        <button type="button" class="filter-pill" data-preset="medical" onclick="applyRiskPreset('medical', this)">情境 C：金融／醫療高影響決策系統（GPAI）</button>
       </div>
 
-      <!-- Agent Pattern Risk Inventory -->
-      <div style="margin-top: var(--space-lg);">
-        <div class="kpi-label">
-          <span>Agent 樣態風險盤點架構（點擊樣態可一鍵套用至下方「八大因子風險評估工具」）</span>
-          <span class="dossier-meta">5 大企業典型樣態</span>
+      <div class="risk-layout card-wrapper">
+        <!-- Left: 4 Dimensions x 2 Factors = 8 Sliders -->
+        <div class="dimension-grid" id="risk-factors-grid">
+          <!-- Populated dynamically by JS -->
         </div>
-        <div class="archetype-grid" id="archetype-grid"></div>
+
+        <!-- Right: Live Risk Evaluation Output & Radar Chart -->
+        <div class="figure-card risk-output-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:1.15rem;">即時風險評估雷達與合規處方</h3>
+            <span class="tag tag-mono" id="risk-preset-tag">情境 A</span>
+          </div>
+
+          <div id="risk-score-banner" class="risk-score-banner" aria-live="polite">
+            <div>
+              <div class="dossier-meta">綜合風險指數（滿分 40）</div>
+              <div class="risk-big-num" id="risk-total-score">18 / 40</div>
+            </div>
+            <div style="text-align:right;">
+              <div id="risk-tier-badge" class="tag tag-amber">中度風險 · 須落實透明度</div>
+              <div id="risk-tier-sub" style="font-size:0.8rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">對應歐盟有限風險／台灣風險揭露級別</div>
+            </div>
+          </div>
+
+          <div id="risk-radar-wrap">
+            <canvas id="risk-radar-chart" aria-label="四大構面風險雷達圖"></canvas>
+          </div>
+
+          <div class="aside-box">
+            <h4 style="margin:0 0 var(--space-xs) 0; font-size:0.9375rem; color:var(--secondary);">系統觸發之關鍵法規與強制治理清單</h4>
+            <div id="triggered-jurisdictions" style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-sm);"></div>
+            <ul id="compliance-action-list" class="action-checklist"></ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 04: INTERACTIVE 8-FACTOR RISK ASSESSMENT ENGINE -->
-    <section id="sec-risk">
+    <!-- SECTION 04: AI ASSISTANT VS AI AGENT MATRIX -->
+    <section id="sec-agent-matrix" aria-labelledby="heading-agent-matrix">
       <div class="dossier-bar">
         <div class="dossier-bar-left">
           <span class="dossier-pill">SECTION 04</span>
-          <span class="dossier-meta">AI 2.0 8-FACTOR RISK ASSESSMENT &amp; COMPLIANCE GUIDE</span>
+          <span class="dossier-meta">AI ASSISTANT VS. AI AGENT GOVERNANCE MATRIX</span>
         </div>
-        <span class="dossier-meta">互動式風險評估引擎 · 支援情境儲存與報告匯出</span>
+        <span class="dossier-meta">對照對話式助手與自主 AI 代理之技術架構、風險與監理差異</span>
       </div>
-      <h2 class="section-heading">AI 2.0 應用風險 8 大因子互動評估工具與企業合規導引</h2>
-      <p class="section-deck">
-        依序設定 AI 應用的 8 項核心風險因子（含 AI 自主性、模型合規與部署、資料敏感度、運作環境獨立性、介面權限等）並勾選目標營運樞紐，系統將即時運算風險等級、繪製八維雷達圖並生成跨國合規檢核清單。
+      <h2 id="heading-agent-matrix" class="section-title">AI Assistant 與 AI Agent 治理與風險對照矩陣</h2>
+      <p class="section-lead">
+        隨著模型演進至原生多模態（GPT-5、Claude 4、Gemini 2.0）與推理模型（DeepSeek-R1），並結合 MCP 與 A2A 標準協定，AI 已從單純問答的「輔助助手」轉型為可跨系統操作的「自主代理」。新加坡 IMDA《自主 AI Agent 治理架構 v1.5》即針對此典範轉移提出專門治理邊界。
       </p>
 
-      <div class="risk-engine-layout">
-        <!-- Left: Inputs & 8 Factors -->
-        <div class="figure-card card-wrapper">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); margin-bottom: var(--space-md);">
-            <div class="control-group">
-              <label class="control-label" for="usecase-name">評估應用系統名稱</label>
-              <input id="usecase-name" class="input-text" type="text" value="跨系統財務對帳與採購 MCP Agent" oninput="updateUsecaseName(this.value)">
-            </div>
-            <div class="control-group">
-              <label class="control-label" for="preset-select">快速載入企業情境範本</label>
-              <select id="preset-select" class="input-select" onchange="applyPreset(this.value)">
-                <option value="custom">自訂評估參數（目前設定）</option>
-                <option value="rag">情境 A：內部知識庫 RAG 輔助助理</option>
-                <option value="coding">情境 B：軟體工程 Coding Copilot</option>
-                <option value="mcp-finance" selected>情境 C：跨系統財務與採購 MCP Agent</option>
-                <option value="persona">情境 D：對外多語擬人化 AI 客服與伴侶互動</option>
-                <option value="multi-a2a">情境 E：多代理 A2A 供應鏈自主調度生態</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="control-group" style="margin-bottom: var(--space-lg);">
-            <span class="control-label">目標部署與營運司法管轄區（可複選，即時連動跨國合規義務）</span>
-            <div class="market-check-grid" id="market-toggles"></div>
-          </div>
-
-          <div id="factors-container"></div>
+      <div class="matrix-summary-cards">
+        <div class="archetype-card archetype-card--assistant">
+          <span class="tag tag-mono">TYPE 01 · PASSIVE CO-PILOT</span>
+          <h3>對話式 AI 助手（AI Assistant）</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+            以單輪或多輪對話為核心，依賴人類明確指令觸發，輸出文字、程式碼草稿或摘要建議，不具備未經確認即直接寫入外部生產系統之權限。風險集中於內容幻覺、著作權與資料外洩。
+          </p>
         </div>
-
-        <!-- Right: Real-time Score, Radar, Jurisdictional Triggers & Checklist -->
-        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
-          <div class="figure-card">
-            <div id="risk-banner" class="risk-summary-banner level-high" aria-live="polite">
-              <div>
-                <div class="dossier-meta" id="risk-classification-badge">應用型態判定</div>
-                <div style="font-family: var(--font-headline); font-size: 1.75rem; font-weight: 700;" id="risk-level-text">高度風險（High Risk）</div>
-              </div>
-              <div style="text-align: right;">
-                <div class="dossier-meta">加權風險總分</div>
-                <div style="font-family: var(--font-headline); font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums;" id="risk-score-text">74 / 100</div>
-              </div>
-            </div>
-
-            <div class="kpi-label">
-              <span>AI 2.0 八大風險因子雷達分布</span>
-              <span class="tag tag-stone">1 = 低風險 · 4 = 極高風險</span>
-            </div>
-            <div class="chart-box" style="min-height: 300px;">
-              <canvas id="risk-radar-chart"></canvas>
-            </div>
-
-            <div class="saved-scenarios-bar">
-              <button type="button" class="btn btn-primary" onclick="saveCurrentScenario()">儲存目前評估至清冊</button>
-              <button type="button" class="btn btn-secondary" onclick="exportComplianceReport()">匯出合規評估報告 (CSV)</button>
-              <button type="button" class="btn btn-secondary" id="reset-risk-btn" onclick="resetRiskEngine(this)">重設為預設值</button>
-            </div>
-            <div class="inline-status" id="engine-status-msg" role="status" aria-live="polite"></div>
-
-            <div style="margin-top: var(--space-md);">
-              <div class="control-label" style="margin-bottom: var(--space-xs);">已儲存之企業評估清冊（跨工作階段自動保留）</div>
-              <div class="pill-row" id="saved-scenarios-list"></div>
-            </div>
-          </div>
-
-          <div class="figure-card">
-            <div class="kpi-label">
-              <span>跨國法規合規觸發預警（依勾選市場動態產生）</span>
-              <span class="tag tag-amber" id="triggered-hub-count">已選 3 個市場</span>
-            </div>
-            <ul class="compliance-list" id="jurisdiction-triggers-list"></ul>
-          </div>
-
-          <div class="figure-card">
-            <div class="kpi-label">
-              <span>企業技術護欄與治理落地導引</span>
-              <span class="tag tag-pine">優先處置項目</span>
-            </div>
-            <ul class="compliance-list" id="controls-guidance-list"></ul>
-          </div>
+        <div class="archetype-card archetype-card--agent">
+          <span class="tag tag-amber">TYPE 02 · AGENTIC WORKFLOW</span>
+          <h3>自主型 AI 代理（Autonomous AI Agent）</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+            具備自主規劃、記憶狀態、自我除錯與工具呼叫能力（MCP／A2A），可跨系統完成端到端任務。風險從「單點錯誤輸出」升級為「連鎖操作失控、權限越界與跨代理責任歸屬」。
+          </p>
         </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="對照矩陣維度篩選">
+        <button type="button" class="filter-pill is-active" data-matrix-cat="all" onclick="filterMatrixCategory('all', this)">全部比較維度 (8)</button>
+        <button type="button" class="filter-pill" data-matrix-cat="arch" onclick="filterMatrixCategory('arch', this)">技術與協定架構</button>
+        <button type="button" class="filter-pill" data-matrix-cat="risk" onclick="filterMatrixCategory('risk', this)">安全風險與評測</button>
+        <button type="button" class="filter-pill" data-matrix-cat="gov" onclick="filterMatrixCategory('gov', this)">法規與企業治理</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dossier-table" aria-label="AI Assistant 與 AI Agent 對照矩陣表">
+          <thead>
+            <tr>
+              <th style="width:18%;">比較維度</th>
+              <th style="width:12%;">類別</th>
+              <th style="width:35%;">傳統對話式 AI 助手（AI Assistant）</th>
+              <th style="width:35%;">自主型 AI 代理（AI Agent）</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-table-body">
+            <!-- Populated dynamically by JS -->
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- SOURCES FOOTER -->
-    <footer class="aside-box">
-      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
-        <div class="dossier-bar-left">
-          <span class="dossier-pill">SOURCES &amp; METHODOLOGY</span>
-          <span class="dossier-meta">DATA GROUNDING · NO EXTERNAL TRACKING</span>
+    <!-- FOOTER / SOURCES -->
+    <footer class="aside-box" aria-label="資料來源與研究附註">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-md); align-items:flex-start;">
+        <div style="max-width:78ch;">
+          <div class="dossier-meta" style="margin-bottom:var(--space-xs); color:var(--on-surface); font-weight:600;">資料來源與編制說明</div>
+          <p style="margin:0; font-size:0.84rem; color:var(--on-surface-variant); line-height:1.6;">
+            本儀表板整合自《人工智慧最新發展與趨勢 (2025–2026)》與《全球七大司法管轄區人工智慧法規與治理最新發展 (2025–2026)》研究報告，主要引用來源包含：Stanford HAI《The 2026 AI Index Report》、State of AI Report 2026、超智諮詢《2026 生成式 AI 六大趨勢與企業落地策略》、歐盟執委會（EU AI Act 與 Digital Omnibus 實施時程）、美國白宮（EO 14365）與加州法規追蹤（SB 53、AB 2013、SB 574）、台灣數位發展部與國科會（《人工智慧基本法》）、日本內閣府（《AI 推進法》與第二版《AI 基本計畫》）、新加坡資訊通信媒體發展局 IMDA（《自主 AI Agent 治理架構 v1.5》）、中國國家網信辦備案與標識規範，以及韓國科學技術資訊通信部 MSIT 與個資保護委員會 PIPC（《AI 基本法》與第 3 次個人資訊保護基本計畫）。
+          </p>
+        </div>
+        <div class="dossier-meta">
+          資料基準日：2026-11-29<br>
+          架構版本：Global AI Governance Dossier v2.6
         </div>
       </div>
-      <p style="margin: 0 0 var(--space-xs) 0; font-size: 0.875rem;">
-        <strong>法規與趨勢資料來源：</strong>歐盟執委會 EU AI Act 實施時程與 Digital Omnibus（2026）；美國白宮 EO 14365（2025-12）與 Astraea Counsel 加州 AI 法規追蹤（SB 53、AB 2013、SB 574，2026-10）；中華民國數位發展部與立法院《人工智慧基本法》（2025-12／2026-01）；日本內閣府《AI 推進法》與第二版《AI 基本計畫》（2026-07）；新加坡 IMDA《自主 AI Agent 治理架構 v1.5》（2026-05）；中國國家網信辦大模型備案／登記規範與標識／擬人化規範（2025–2026）；韓國科學技術資訊通信部 MSIT《AI 基本法》（2026-01）與 PIPC 第三次個資基本計畫；Stanford HAI《2026 AI Index Report》、State of AI Report 2026、超智諮詢《2026 生成式 AI 六大趨勢》。
-      </p>
-      <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);">
-        <strong>方法論說明：</strong>跨國四維監理指數為依據上述 2025–2026 公開立法義務強度所整理之比較指標；AI 2.0 八大風險因子評估權重聚焦自主性（20%）、資料敏感度（15%）、運作環境獨立性（15%）、介面權限（15%）、模型合規與部署（10%）、影響範圍（10%）、容錯與可逆性（10%）、透明與介入機制（5%），供企業法遵、資安與架構團隊內部風險分級參考，不構成正式法律意見。
-      </p>
     </footer>
-  </main>
+
+  </div>
+
+  <!-- SUB-LAYER DETAIL MODAL FOR EACH JURISDICTION -->
+  <div id="country-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-country-title" onclick="handleModalBackdropClick(event)">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="dossier-pill" id="modal-country-pill">JURISDICTION DOSSIER</span>
+          <h3 id="modal-country-title" class="section-title" style="margin-top:var(--space-xs);">管轄區詳細檔案</h3>
+          <p id="modal-country-subtitle" style="margin:var(--space-xs) 0 0 0; color:var(--secondary); font-weight:600; font-size:0.95rem;"></p>
+        </div>
+        <button type="button" class="modal-close" aria-label="關閉檔案視窗" onclick="closeCountryModal()">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="modal-country-content">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
 
   <api-shim></api-shim>
-
   <script>
-    // Read CSS tokens dynamically so no raw color literals sit in body/script
-    function cssToken(name) {
+    /* ============================================================
+       DATA: 7 JURISDICTIONS (GROUNDED IN PROVIDED RESEARCH SOURCES)
+       ============================================================ */
+    const JURISDICTIONS = [
+      {
+        id: `eu`,
+        index: `01`,
+        code: `EU`,
+        name: `歐盟`,
+        enName: `European Union`,
+        iso3: `BEL`,
+        lat: 50.85,
+        lon: 4.35,
+        regime: `risk-hard`,
+        regimeLabel: `風險分級硬法`,
+        regimeTagClass: `tag-slate`,
+        authority: `歐盟執委會 AI Office／各成員國市場監督機構`,
+        keyHeadlineDate: `2025.02 – 2028.08`,
+        summary: `歐盟《人工智慧法案》(Regulation (EU) 2024/1689) 採用基於風險（Risk-based approach）的強制性監理架構，於 2024 年 8 月生效後分階段實施。2025 年啟動禁用 AI 與通用 AI (GPAI) 模型義務；2026 年通過《Digital Omnibus on AI》修正案，將高風險 AI 系統過渡期微調至 2027 至 2028 年，以確保合規標準與產業準備度同步。`,
+        laws: [
+          `《人工智慧法案》(EU AI Act, Regulation (EU) 2024/1689) — 全球首部全面性 AI 硬法`,
+          `《數位綜合修正案》(Digital Omnibus on AI, 2026) — 調整 Annex III 與 Annex I 過渡期`,
+          `通用人工智慧模型 (GPAI) 實務準則與系統性風險義務規範`
+        ],
+        milestones: [
+          { year: `2025`, date: `2025.02`, text: `禁用 AI 實踐正式生效：包含潛意識操縱、社會信用評分、未經同意之即時生物識別。`, tone: `red` },
+          { year: `2025`, date: `2025.08`, text: `通用 AI (GPAI) 模型義務上路：要求技術文件、著作權遵守政策與系統性風險評估。`, tone: `gold` },
+          { year: `2026`, date: `2026 年`, text: `通過《Digital Omnibus on AI》，延長並校準高風險 AI 系統之合規過渡期。`, tone: `slate` },
+          { year: `2027`, date: `2027.12`, text: `Annex III 獨立高風險 AI 系統（如就業、信貸、關鍵設施）合規過渡期屆滿。`, tone: `gold` },
+          { year: `2028`, date: `2028.08`, text: `Annex I 受歐盟既有產品安全法規管制之嵌附式高風險 AI 系統正式全面生效。`, tone: `green` }
+        ],
+        obligations: [
+          `立即排查並下架屬於「不可接受風險」之禁止類應用（生物辨識分類、情緒監控或社會評分）。`,
+          `GPAI 模型提供者須備妥完整技術文件、訓練資料摘要及歐盟著作權指令合規聲明；具系統性風險模型須執行紅隊演練與事故通報。`,
+          `針對 Annex III 與 Annex I 高風險系統，需於 2027.12／2028.08 前建置風險管理系統、資料治理紀錄、人工監督介面與合格評定（CE 標誌）。`
+        ]
+      },
+      {
+        id: `us`,
+        index: `02`,
+        code: `US`,
+        name: `美國`,
+        enName: `United States`,
+        iso3: `USA`,
+        lat: 38.90,
+        lon: -77.03,
+        regime: `dual-track`,
+        regimeLabel: `聯邦鬆綁 × 州級立法`,
+        regimeTagClass: `tag-red`,
+        authority: `聯邦行政部門（AI 訴訟專案小組）／加州等州政府監理機關`,
+        keyHeadlineDate: `2025.12 – 2026.09`,
+        summary: `美國呈現「聯邦統一促進 vs. 州級強化監管」的強烈雙軌張力。聯邦層級由川普總統於 2025 年 12 月簽署行政命令 EO 14365，主張統一國家政策框架並設立 AI 訴訟專案小組抑制各州過度管制；然而加州仍加速推進《SB 53 前沿模型透明度法》、《AB 2013》與《SB 574》，並強化第三方安全審查與緊急切斷（Kill switch）要求。`,
+        laws: [
+          `聯邦《確保國家 AI 政策框架行政命令》(EO 14365, 2025.12) — 主張單一聯邦標準並反制州法阻礙`,
+          `加州《SB 53 前沿模型透明度法案》(2026/1/1 生效) — 大型基礎模型安全揭露`,
+          `加州《AB 2013》(訓練資料揭露) 與《SB 574》(法律實務使用 GenAI 之揭露義務)`,
+          `加州州長 Newsom 2026 年 9 月安全行政命令 — 第三方審查與緊急切斷 (Kill switch)`
+        ],
+        milestones: [
+          { year: `2025`, date: `2025.12`, text: `白宮簽署 EO 14365，試圖阻擋各州獨立 AI 立法並成立聯邦 AI 訴訟專案小組。`, tone: `red` },
+          { year: `2026`, date: `2026.01.01`, text: `加州《SB 53》前沿模型透明度法正式生效，強化邊界模型安全報告要求。`, tone: `gold` },
+          { year: `2026`, date: `2026.09`, text: `加州州長簽署行政命令，強制大型模型強化第三方獨立審查與緊急切斷 (Kill switch) 機制。`, tone: `red` },
+          { year: `2027`, date: `2027 年`, text: `聯邦優先權 (Preemption) 司法訴訟攻防與加州訓練資料揭露 (AB 2013) 執法深化期。`, tone: `slate` },
+          { year: `2028`, date: `2028 年`, text: `跨州企業逐步形成以加州最高標準為基準之「實質全美合規基線」。`, tone: `green` }
+        ],
+        obligations: [
+          `前沿模型與大型 AI 開發商於加州市場營運時，須依 SB 53 與 AB 2013 揭露安全評估框架與訓練資料高階摘要。`,
+          `專業服務（特別是法律實務領域）導入生成式 AI 須遵守 SB 574 揭露義務與人類專業覆核責任。`,
+          `自主或高算力模型部署應預先內建第三方審計介面與可即時觸發的 Kill Switch 緊急停機機制，並追蹤聯邦與州法衝突訴訟動態。`
+        ]
+      },
+      {
+        id: `tw`,
+        index: `03`,
+        code: `TW`,
+        name: `台灣`,
+        enName: `Taiwan`,
+        iso3: `TWN`,
+        lat: 25.03,
+        lon: 121.56,
+        regime: `basic-law`,
+        regimeLabel: `基本法原則 × 作用法調適`,
+        regimeTagClass: `tag-green`,
+        authority: `國家科學及技術委員會（中央主管機關）／數位發展部（風險框架）`,
+        keyHeadlineDate: `2025.12 – 2028.01`,
+        summary: `立法院於 2025 年 12 月 23 日三讀通過《人工智慧基本法》，總統於 2026 年 1 月 14 日公布、1 月 16 日正式施行。確立國科會為中央主管機關並設「國家人工智慧戰略特別委員會」，提出永續發展、人類自主、隱私保護、資安安全、透明可解釋、公平不歧視、問責等七大核心原則，並啟動兩年期各部會作用法調適。`,
+        laws: [
+          `《人工智慧基本法》(2025.12.23 三讀，2026.01.16 正式施行) — 確立七大治理原則與戰略架構`,
+          `數發部《AI 風險分類框架》— 會同各目的事業主管機關建立分級治理基準`,
+          `各專門領域作用法調適清單（金融、醫療、勞動、個資等兩年內檢討修正）`
+        ],
+        milestones: [
+          { year: `2025`, date: `2025.12.23`, text: `立法院三讀通過《人工智慧基本法》，確立創新與治理並重之上位框架。`, tone: `green` },
+          { year: `2026`, date: `2026.01.16`, text: `總統公布後正式施行；國科會擔任主管機關並籌組國家 AI 戰略特別委員會。`, tone: `gold` },
+          { year: `2026`, date: `2026 下半年`, text: `數發部會同各部會推進「AI 風險分類框架」與政府機關 AI 導入指引。`, tone: `slate` },
+          { year: `2027`, date: `2027 年`, text: `各目的事業主管機關（金管會、衛福部、勞動部等）陸續提出所轄產業作用法修正草案。`, tone: `slate` },
+          { year: `2028`, date: `2028.01`, text: `《人工智慧基本法》施行滿兩年之作用法全面檢討調適期屆滿，進入分業執法期。`, tone: `green` }
+        ],
+        obligations: [
+          `企業導入 AI 應對齊七大治理原則：確保人類自主決定權、個資隱私保護、資安防護及演算透明與可問責性。`,
+          `主動依據數發部「AI 風險分類框架」盤點內部應用情境，針對高影響領域（金融授信、醫療診斷、招募考核）建立人工覆核與偏差檢測機制。`,
+          `持續追蹤 2026–2028 年間各部會主管作用法修正進度，提前對接台灣本土認證與評測標準。`
+        ]
+      },
+      {
+        id: `jp`,
+        index: `04`,
+        code: `JP`,
+        name: `日本`,
+        enName: `Japan`,
+        iso3: `JPN`,
+        lat: 35.67,
+        lon: 139.65,
+        regime: `basic-law`,
+        regimeLabel: `創新促進 × 高性能安全修法`,
+        regimeTagClass: `tag-green`,
+        authority: `內閣府（AI 戰略專案小組）`,
+        keyHeadlineDate: `2025.05 – 2027+`,
+        summary: `日本於 2025 年 5 月通過《AI 推進法》（Act No. 53 of 2025）並於 9 月全面施行，初期強調創新導向與自願性規範，同時透過第一版（2025/12）與第二版《AI 基本計畫》（2026/07）推動軟體應用與 Rapidus 晶片／資料中心算力投資。然而至 2026 年底，日本政策出現重要轉向，內閣府開始研擬針對高性能 AI 模型的硬性安全監理修正案。`,
+        laws: [
+          `《人工智慧相關技術研究開發及活用推進法》（AI 推進法, Act No. 53 of 2025）`,
+          `第一版《AI 基本計畫》(2025.12) 與第二版《AI 基本計畫》(2026.07)`,
+          `高性能 AI 模型硬性安全監理與報告責任修正草案（2026 年底內閣府研擬）`
+        ],
+        milestones: [
+          { year: `2025`, date: `2025.05 / 09`, text: `通過《AI 推進法》並於 9 月全面施行，建立以產業促進與自願指引為核心的基礎架構。`, tone: `green` },
+          { year: `2025`, date: `2025.12`, text: `內閣府決議第一版《AI 基本計畫》，展開跨省廳 AI 活用推進。`, tone: `slate` },
+          { year: `2026`, date: `2026.07`, text: `發布第二版《AI 基本計畫》，加碼算力基礎設施（Rapidus 晶片與資料中心）與產業部署。`, tone: `gold` },
+          { year: `2026`, date: `2026 年底`, text: `內閣府 AI 戰略專案小組啟動修法研擬，擬對高性能模型導入硬性安全義務。`, tone: `red` },
+          { year: `2027`, date: `2027–2028`, text: `預期推動高性能模型安全審查、重大事件報告責任與國際標準（廣島 AI 進程）對接落地。`, tone: `slate` }
+        ],
+        obligations: [
+          `一般商用 AI 系統享有高度創新彈性，應配合內閣府基本計畫遵循自願性安全與透明度指引。`,
+          `開發或引進超大規模算力之高性能基礎模型者，需預備對接 2026 年底啟動之硬性安全評估與主管機關報告義務。`,
+          `善用日本政府算力與主權 AI 基礎建設補助資源時，須同步滿足資安與模型供應鏈可信度要求。`
+        ]
+      },
+      {
+        id: `sg`,
+        index: `05`,
+        code: `SG`,
+        name: `新加坡`,
+        enName: `Singapore`,
+        iso3: `SGP`,
+        lat: 1.35,
+        lon: 103.82,
+        regime: `soft-eval`,
+        regimeLabel: `軟性架構 × Agent 評測標準`,
+        regimeTagClass: `tag-amber`,
+        authority: `資訊通信媒體發展局 (IMDA) 與個人資料保護委員會 (PDPC)`,
+        keyHeadlineDate: `2024.05 – 2028`,
+        summary: `新加坡堅持非強制性軟法與技術評測工具並重的路線，繼 2024 年 5 月發布《GenAI 模型治理架構》（9 大維度）後，於 2026 年 5 月率先推出全球首個《自主 AI Agent 治理架構》(v1.5)，針對代理自主權與連鎖效應劃分四大治理維度，並透過開源套件 AI Verify 與 Project Moonshot 建立國際可互認之評測生態。`,
+        laws: [
+          `《生成式 AI 模型治理架構》(Model AI Governance Framework for GenAI, 2024.05) — 9 大維度`,
+          `《自主 AI Agent 治理架構》(Model AI Governance Framework for Agentic AI v1.5, 2026.05)`,
+          `AI Verify 與 Project Moonshot 開源評測基準與紅隊測試套件`
+        ],
+        milestones: [
+          { year: `2025`, date: `2025 全年`, text: `全面推廣 GenAI 治理架構 9 大維度，並擴大 AI Verify／Project Moonshot 國際測試生態。`, tone: `slate` },
+          { year: `2026`, date: `2026.05`, text: `IMDA 發布全球首份《自主 AI Agent 治理架構 v1.5》，定義 Agent 自主權限與連鎖風險四大維度。`, tone: `gold` },
+          { year: `2027`, date: `2027 年`, text: `將 Agentic AI 沙盒評測納入亞太與跨國金融／企業採購互認基準。`, tone: `green` },
+          { year: `2028`, date: `2028 年`, text: `持續迭代多代理協作（A2A）與自主交易環境下之動態護欄測試標準。`, tone: `slate` }
+        ],
+        obligations: [
+          `雖然不設單一強制罰則專法，但金融與跨國企業採購普遍要求透過 AI Verify／Project Moonshot 出具安全與偏見評測報告。`,
+          `部署自主 AI Agent 時，應依《Agentic AI 治理架構 v1.5》落實四大控管：事前風險定界、明確人類問責點、技術權限護欄（最小權限／沙盒）與最終使用者透明告知。`,
+          `針對透過 MCP／A2A 呼叫外部工具之多步驟任務，須保留完整行動軌跡日誌（Action Logs）以便事後稽核。`
+        ]
+      },
+      {
+        id: `cn`,
+        index: `06`,
+        code: `CN`,
+        name: `中國`,
+        enName: `China`,
+        iso3: `CHN`,
+        lat: 39.90,
+        lon: 116.40,
+        regime: `dual-track`,
+        regimeLabel: `三軌事前備案 × 標識執法`,
+        regimeTagClass: `tag-red`,
+        authority: `國家網際網路信息辦公室（國家網信辦）及各省級網信辦`,
+        keyHeadlineDate: `2025.09 – 2028`,
+        summary: `中國依據《生成式人工智能服務管理暫行辦法》建立嚴格的事前准入與常態化內容監理體系，形成「算法推薦備案 + 大模型備案 + 大模型登記」三軌合規架構。截至 2026 年 8 月已累計完成 1,112 款大模型備案與 731 款應用登記；同時自 2025 年 9 月實施《生成合成內容標識辦法》，並於 2026 年 7 月施行《擬人化互動服務規範》。`,
+        laws: [
+          `《生成式人工智能服務管理暫行辦法》與「算法推薦／大模型備案／大模型登記」三軌體系`,
+          `《人工智能生成合成內容標識辦法》(2025.09 實施) — 顯式與隱式水印規範`,
+          `《擬人化互動服務管理規範》(2026.07 施行) — 規範 AI 伴侶與 Agent 防沉迷及真人提示`
+        ],
+        milestones: [
+          { year: `2025`, date: `2025.09`, text: `《生成合成內容標識辦法》正式施行，強制對 AI 生成圖文音視訊加入顯式與隱式標識。`, tone: `red` },
+          { year: `2026`, date: `2026.07`, text: `《擬人化互動服務規範》上路，針對具情感互動之 AI 伴侶與 Agent 要求防沉迷與「非真人」提示。`, tone: `gold` },
+          { year: `2026`, date: `2026.08`, text: `國家網信辦公布三軌合規成果：累計完成 1,112 款大模型備案與 731 款應用登記。`, tone: `slate` },
+          { year: `2027`, date: `2027–2028`, text: `進入垂類行業大模型與自主 Agent 常態化合規巡檢、演算法安全重檢與標識聯網核驗期。`, tone: `red` }
+        ],
+        obligations: [
+          `面向中國境內公眾提供生成式 AI 服務前，須依業務性質完成「算法推薦備案」、「大模型上線備案」或「API 呼叫應用登記」三軌合規審查。`,
+          `所有生成合成內容須符合顯式提示（介面標籤）與隱式元資料（數位水印）雙重標識要求。`,
+          `提供擬人化互動或情感陪伴型 AI／Agent 時，須內建防沉迷提醒、未成年人保護模式，並明確標示 AI 身分避免誤導。`
+        ]
+      },
+      {
+        id: `kr`,
+        index: `07`,
+        code: `KR`,
+        name: `韓國`,
+        enName: `South Korea`,
+        iso3: `KOR`,
+        lat: 37.56,
+        lon: 126.97,
+        regime: `risk-hard`,
+        regimeLabel: `全球第二部專法 × 高影響 AI`,
+        regimeTagClass: `tag-slate`,
+        authority: `科學技術資訊通信部 (MSIT)／國家 AI 委員會／AI 安全研究所／個資保護委員會 (PIPC)`,
+        keyHeadlineDate: `2026.01 – 2028`,
+        summary: `韓國《人工智慧發展與建立信任基礎基本法》（AI 基本法）於 2024 年 12 月通過後，已於 2026 年 1 月 22 日正式生效，成為全球第二部具法律約束力之國家級 AI 專法。法規明確定義「高影響 AI」(High-impact AI) 與生成式 AI，課予事先告知、深偽水印標籤與事故監測義務；同時 PIPC 於 2026 年 7 月發布《第 3 次個人資訊保護基本計畫》，在保護個資同時支援企業 AX 轉型。`,
+        laws: [
+          `《人工智慧發展與建立信任基礎基本法》(AI 基本法, 2026.01.22 正式生效)`,
+          `總統直屬「國家 AI 委員會」與「AI 安全研究所」治理與評估機制`,
+          `PIPC《第 3 次個人資訊保護基本計畫》(2026.07) — 支援 AI 訓練合法性與 AX 轉型`
+        ],
+        milestones: [
+          { year: `2025`, date: `2025 全年`, text: `籌設總統直屬國家 AI 委員會與 AI 安全研究所，並擬定「高影響 AI」施行細則。`, tone: `slate` },
+          { year: `2026`, date: `2026.01.22`, text: `全球第二部 AI 專法《AI 基本法》正式生效，高影響 AI 告知與生成式 AI 水印義務啟動。`, tone: `gold` },
+          { year: `2026`, date: `2026.07`, text: `個人資訊保護委員會 (PIPC) 發布《第 3 次個人資訊保護基本計畫》，釐清公開資料用於 AI 訓練之合法性基礎。`, tone: `green` },
+          { year: `2027`, date: `2027–2028`, text: `高影響 AI 風險管理、深偽內容標識稽核及跨境業者代理人指定制度全面深化執行。`, tone: `slate` }
+        ],
+        obligations: [
+          `提供「高影響 AI」（涉及能源、醫療、核能、刑事、金融授信與教育評量等）或生成式 AI 服務前，必須向使用者履行「事先明確告知」義務。`,
+          `生成式 AI 產出容易使人誤認為真實之影音或深偽內容時，須強制附加人機可辨識之水印或標籤。`,
+          `須建立生命週期風險管理計畫、安全事故通報機制，並依 PIPC 新計畫規範確保模型訓練所採公開個資之去識別化與合法基礎。`
+        ]
+      }
+    ];
+
+    /* ============================================================
+       DATA: 8 RISK ASSESSMENT FACTORS (4 DIMENSIONS x 2 FACTORS)
+       ============================================================ */
+    const RISK_DIMENSIONS = [
+      {
+        id: `autonomy`,
+        title: `構面一：AI 自主性（AI Autonomy）`,
+        shortTitle: `AI 自主性`,
+        factors: [
+          {
+            id: `f1_decision`,
+            name: `01｜決策與行動授權程度`,
+            hint: `1 = 僅輔助建議（Human-in-the-loop）；3 = 條件式自動執行；5 = 完全自主決策且無即時人工確認。`,
+            defaultVal: 2
+          },
+          {
+            id: `f2_chaining`,
+            name: `02｜跨系統呼叫與連鎖操作（MCP／A2A）`,
+            hint: `1 = 純對話無外部工具；3 = 唯讀查詢內部 API；5 = 透過 MCP／A2A 自主寫入資料庫、發起交易或驅動多代理協作。`,
+            defaultVal: 2
+          }
+        ]
+      },
+      {
+        id: `compliance`,
+        title: `構面二：模型合規性（Model Compliance）`,
+        shortTitle: `模型合規性`,
+        factors: [
+          {
+            id: `f3_transparency`,
+            name: `03｜透明度、水印與資料揭露缺口`,
+            hint: `1 = 完整揭露訓練來源、高影響告知與雙重水印；5 = 黑箱模型、缺乏 AI 身分標示與訓練來源紀錄（風險最高）。`,
+            defaultVal: 2
+          },
+          {
+            id: `f4_guardrails`,
+            name: `04｜安全護欄、審計與緊急切斷缺口`,
+            hint: `1 = 具備第三方紅隊測試與 Kill Switch；5 = 缺乏系統性風險評估、異常監測與即時停機機制。`,
+            defaultVal: 2
+          }
+        ]
+      },
+      {
+        id: `data`,
+        title: `構面三：資料敏感度（Data Sensitivity）`,
+        shortTitle: `資料敏感度`,
+        factors: [
+          {
+            id: `f5_privacy`,
+            name: `05｜個人隱私與生物特徵涉入`,
+            hint: `1 = 僅使用去識別化或公開非個資文本；3 = 一般客戶個資；5 = 醫療病歷、金融徵信或即時生物識別特徵。`,
+            defaultVal: 3
+          },
+          {
+            id: `f6_ip`,
+            name: `06｜營業秘密與智慧財產曝險`,
+            hint: `1 = 合成資料或授權內部文件；3 = 混合企業知識庫；5 = 機密研發藍圖、未授權版權素材或外部不可控 API 回傳。`,
+            defaultVal: 3
+          }
+        ]
+      },
+      {
+        id: `environment`,
+        title: `構面四：營運環境（Operational Environment）`,
+        shortTitle: `營運環境`,
+        factors: [
+          {
+            id: `f7_criticality`,
+            name: `07｜部署場域關鍵性與社會影響`,
+            hint: `1 = 內部行政／文案輔助；3 = 對外商業客服／行銷；5 = 醫療診斷、法律實務、信貸核決或關鍵基礎設施。`,
+            defaultVal: 2
+          },
+          {
+            id: `f8_crossborder`,
+            name: `08｜跨法域營運與合規衝突密度`,
+            hint: `1 = 單一本地封閉環境；3 = 雙邊區域市場；5 = 同時面向歐盟、美國加州、中國大陸及台日韓星公眾服務。`,
+            defaultVal: 2
+          }
+        ]
+      }
+    ];
+
+    const RISK_PRESETS = {
+      rag: {
+        label: `情境 A：內部知識助理`,
+        values: { f1_decision: 1, f2_chaining: 1, f3_transparency: 2, f4_guardrails: 2, f5_privacy: 2, f6_ip: 3, f7_criticality: 1, f8_crossborder: 1 }
+      },
+      agent: {
+        label: `情境 B：跨境自主交易 Agent`,
+        values: { f1_decision: 4, f2_chaining: 5, f3_transparency: 3, f4_guardrails: 3, f5_privacy: 4, f6_ip: 3, f7_criticality: 4, f8_crossborder: 5 }
+      },
+      medical: {
+        label: `情境 C：金融／醫療高影響系統`,
+        values: { f1_decision: 3, f2_chaining: 3, f3_transparency: 4, f4_guardrails: 4, f5_privacy: 5, f6_ip: 4, f7_criticality: 5, f8_crossborder: 4 }
+      }
+    };
+
+    /* ============================================================
+       DATA: AI ASSISTANT VS AI AGENT MATRIX
+       ============================================================ */
+    const AGENT_MATRIX_ROWS = [
+      {
+        category: `arch`,
+        categoryLabel: `技術架構`,
+        dimension: `核心運作與任務模式`,
+        assistant: `被動式問答協作（Prompt-Response）。每次僅執行單一對話回合之摘要、翻譯、寫作或程式建議，狀態高度依賴人工上下文輸入。`,
+        agent: `目標導向自主規劃（Goal-Driven Planning）。能拆解複雜多步驟目標、維護長短期記憶、在執行失敗時自我除錯並重試工作流。`
+      },
+      {
+        category: `arch`,
+        categoryLabel: `技術架構`,
+        dimension: `模型基礎與協定標準`,
+        assistant: `多採用對話微調語言模型結合基礎檢索外掛（RAG），僅具備唯讀查詢知識庫或單一插件能力。`,
+        agent: `奠基於原生多模態（GPT-5、Claude 4、Gemini 2.0）與推理模型（DeepSeek-R1），透過 MCP（模型上下文協定）與 A2A（代理間協定）跨系統呼叫工具與協作。`
+      },
+      {
+        category: `risk`,
+        categoryLabel: `安全風險`,
+        dimension: `人類監督控制模式`,
+        assistant: `Human-in-the-loop（人在迴圈內）。系統產出僅為建議草稿，須由人類審閱並手動複製、核准或採納後才會產生實際外部影響。`,
+        agent: `Human-on-the-loop（人在迴圈上監督）或事後稽核。代理直接執行跨系統寫入或交易，需依賴事前權限圍欄與緊急切斷（Kill Switch）止損。`
+      },
+      {
+        category: `risk`,
+        categoryLabel: `安全風險`,
+        dimension: `主要風險型態與失效路徑`,
+        assistant: `集中於模型幻覺（Hallucination）、過時資訊、單次不當建議，以及基礎提示詞注入導致的文本輸出偏差。`,
+        agent: `「連鎖效應」（Cascading Failures）：間接提示詞注入可能誘發未授權 API 寫入、權限擴張、誤刪資料或跨代理錯誤傳播。`
+      },
+      {
+        category: `risk`,
+        categoryLabel: `安全風險`,
+        dimension: `評測基準與驗證方法`,
+        assistant: `以靜態單題基準測試為主（如 MMLU、一般問答準確率、單段程式碼生成 SWE-bench 靜態測試）。`,
+        agent: `動態多步驟沙盒評測：評估工具呼叫正確性、權限邊界遵守度與壓力回復力（如新加坡 AI Verify 與 Project Moonshot 評測套件）。`
+      },
+      {
+        category: `gov`,
+        categoryLabel: `法規治理`,
+        dimension: `主要法規對應重點`,
+        assistant: `適用生成式 AI 透明與標識義務（歐盟 GPAI 文件、美國 AB 2013 訓練資料揭露、中韓 AI 水印與告知）。`,
+        agent: `觸發高風險／自主系統專屬治理（新加坡《自主 AI Agent 治理架構 v1.5》四大維度、加州 2026/9 Kill Switch 行政令、歐盟 Annex III 高風險監理）。`
+      },
+      {
+        category: `gov`,
+        categoryLabel: `法規治理`,
+        dimension: `企業內部資安與權限控管`,
+        assistant: `落實敏感詞過濾、DLP 資料外洩防護（防止員工將商密貼入公有雲模型）與輸出內容人工覆核。`,
+        agent: `全面實施最小權限原則（Least Privilege）、短效期 OAuth 憑證隔離、高風險動作雙重授權閘門與不可竄改行動軌跡日誌（Audit Trail）。`
+      },
+      {
+        category: `gov`,
+        categoryLabel: `法規治理`,
+        dimension: `法律問責與責任歸屬`,
+        assistant: `使用者對最終採納並發布的決策負主要專業責任（如美國加州 SB 574 要求律師揭露並負最終把關責）。`,
+        agent: `須於部署前明確界定「開發者—部署企業—終端操作者」三方責任鏈，並針對無人介入期間的自主行為建立保險與賠償邊界。`
+      }
+    ];
+
+    /* ============================================================
+       STATE MANAGEMENT
+       ============================================================ */
+    const appState = {
+      activeRegime: `all`,
+      selectedJurisdictionId: `tw`,
+      activeMilestoneYear: `all`,
+      openAccordions: [`eu`, `tw`],
+      activeMatrixCat: `all`,
+      activePreset: `rag`,
+      riskScores: Object.assign({}, RISK_PRESETS.rag.values)
+    };
+
+    let radarChartInstance = null;
+
+    function getCssToken(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
-    const HUB_DATA = [
-      {
-        id: 'eu',
-        name: `歐盟 (EU)`,
-        short: `歐盟`,
-        regime: 'risk-law',
-        regimeLabel: `風險分級強制專法`,
-        effectiveDate: `2024-08`,
-        dateDisplay: `2024/08 生效 · 2025–2028 分階段實施`,
-        law: `《歐盟人工智慧法案》(Regulation (EU) 2024/1689) 與 2026 Digital Omnibus`,
-        authority: `歐盟 AI 辦公室 (AI Office) 與各成員國市場監理機關`,
-        coords: [4.35, 50.85],
-        countries: [
-          `France`, `Germany`, `Italy`, `Spain`, `Poland`, `Romania`, `Netherlands`,
-          `Belgium`, `Czechia`, `Greece`, `Portugal`, `Sweden`, `Hungary`, `Austria`,
-          `Bulgaria`, `Denmark`, `Finland`, `Slovakia`, `Ireland`, `Croatia`, `Lithuania`,
-          `Slovenia`, `Latvia`, `Estonia`, `Cyprus`, `Luxembourg`, `Malta`
-        ],
-        colorToken: '--data-1',
-        scores: { enforcement: 5, agentHighRisk: 5, modelTransparency: 5, watermark: 4 },
-        strictness: 5,
-        summary: `全球首部全面性風險分級 AI 法案，依「不可接受、高風險、有限風險、極低風險」分層納管。2025 年全面啟動禁用清單與 GPAI 義務；2026 年透過 Digital Omnibus 延展高風險 AI 系統過渡期至 2027–2028 年。`,
-        milestones: `2025/02 禁用 AI 實踐生效（潛意識操縱、社會信用評分、即時生物識別）；2025/08 通用 AI (GPAI) 技術文件與著作權遵循上路；2026 Digital Omnibus 調整 Annex III／Annex I 高風險過渡期至 2027/12 與 2028/08。`,
-        agentAndModelFocus: `GPAI 系統性風險評估、高風險系統品質管理與人類監督義務`,
-        enterpriseAction: `盤點產品是否落入 Annex III 高風險清單，建立模型訓練資料著作權摘要與高風險合規路線圖（目標 2027–2028）。`
-      },
-      {
-        id: 'us',
-        name: `美國 (US)`,
-        short: `美國`,
-        regime: 'federal-state',
-        regimeLabel: `聯邦創新整合 vs. 州級強監管`,
-        effectiveDate: `2025-12`,
-        dateDisplay: `2025/12 EO 14365 · 2026/01 加州 SB 53`,
-        law: `聯邦 EO 14365；加州 SB 53、AB 2013、SB 574 及 2026/09 安全行政命令`,
-        authority: `白宮／聯邦 AI 訴訟專案小組 vs. 加州州政府與州檢察長`,
-        coords: [-98.5, 39.8],
-        countries: [`United States of America`],
-        colorToken: '--data-1',
-        scores: { enforcement: 4, agentHighRisk: 4, modelTransparency: 5, watermark: 3 },
-        strictness: 4,
-        summary: `呈現「聯邦鬆綁統一」與「州級加速立法」之雙軌張力。聯邦 EO 14365 主張單一國家框架並抑制州法割據；加州則率先施行前沿模型透明度與 Kill Switch 強制審查。`,
-        milestones: `2025/12 總統簽署 EO 14365 成立 AI 訴訟專案小組；2026/01/01 加州 SB 53 前沿模型透明度法生效；AB 2013 要求訓練資料揭露、SB 574 規範法律 GenAI 揭露；2026/09 州長 Newsom 簽署第三方審查與緊急切斷 (Kill Switch) 行政命令。`,
-        agentAndModelFocus: `前沿模型透明揭露、第三方安全審查、緊急切斷 (Kill Switch) 機制`,
-        enterpriseAction: `部署前沿模型或高自主 Agent 時，內建 Kill Switch 緊急中斷機制、保存第三方紅隊審查紀錄並注意加州領域別揭露規定。`
-      },
-      {
-        id: 'tw',
-        name: `台灣 (Taiwan)`,
-        short: `台灣`,
-        regime: 'basic-act',
-        regimeLabel: `基本法七大原則與分部調適`,
-        effectiveDate: `2026-01`,
-        dateDisplay: `2026/01/16 正式施行`,
-        law: `《人工智慧基本法》與數發部「AI 風險分類框架」`,
-        authority: `國科會（中央主管機關）、國家 AI 戰略特別委員會、數發部與各目的事業主管機關`,
-        coords: [121.0, 23.7],
-        countries: [`Taiwan`],
-        colorToken: '--data-3',
-        scores: { enforcement: 3, agentHighRisk: 3, modelTransparency: 3, watermark: 3 },
-        strictness: 3,
-        summary: `立法院於 2025 年 12 月 23 日三讀通過，2026 年 1 月 16 日正式施行。確立創新與治理並重之基本法架構，開啟兩年內各目的事業主管機關作用法檢討與調適期。`,
-        milestones: `2025/12/23 三讀通過；2026/01/14 總統公布；2026/01/16 正式施行；確立永續發展、人類自主、隱私保護、資安安全、透明可解釋、公平不歧視、問責等七大原則，並推動風險分類框架。`,
-        agentAndModelFocus: `七大治理原則、人類自主性保障、風險分類框架與部會作用法調適`,
-        enterpriseAction: `將「七大原則」納入企業內部 AI 治理政策與採購審核表，持續追蹤金管會、衛福部、數發部於兩年調適期內發布之產業指引。`
-      },
-      {
-        id: 'jp',
-        name: `日本 (Japan)`,
-        short: `日本`,
-        regime: 'basic-act',
-        regimeLabel: `創新推進與漸進硬法轉向`,
-        effectiveDate: `2025-09`,
-        dateDisplay: `2025/09 施行 · 2026/07 第二版計畫`,
-        law: `《AI 推進法》(Act No. 53 of 2025)、第二版《AI 基本計畫》及年底修正案`,
-        authority: `內閣府 AI 戰略專案小組`,
-        coords: [138.25, 36.2],
-        countries: [`Japan`],
-        colorToken: '--data-3',
-        scores: { enforcement: 2, agentHighRisk: 3, modelTransparency: 3, watermark: 2 },
-        strictness: 2,
-        summary: `初期採高彈性、創新導向與自願性規範，並大幅投資算力與晶片（Rapidus）；2026 年底隨模型能力躍升，內閣府開始研擬針對高性能 AI 模型的硬性安全監理與報告修正案。`,
-        milestones: `2025/05 通過《AI 推進法》、2025/09 全面施行；2025/12 決議第一版《AI 基本計畫》；2026/07 發布第二版《AI 基本計畫》強化算力與應用；2026 年底研擬高性能模型硬性安全監理修正案。`,
-        agentAndModelFocus: `自願性安全治理結合高性能基礎模型安全報告義務研擬`,
-        enterpriseAction: `應用導入期享高度創新彈性，但若開發或部署超大規模／高性能基礎模型，需提前準備安全評估與事故通報機制。`
-      },
-      {
-        id: 'sg',
-        name: `新加坡 (Singapore)`,
-        short: `新加坡`,
-        regime: 'soft-agent',
-        regimeLabel: `軟性標準與 Agent 驗證生態`,
-        effectiveDate: `2026-05`,
-        dateDisplay: `2026/05 Agentic AI 架構 v1.5`,
-        law: `《自主 AI Agent 治理架構》(v1.5)、《GenAI 模型治理架構》`,
-        authority: `資通訊媒體發展局 (IMDA) 與個人資料保護委員會 (PDPC)`,
-        coords: [103.82, 1.35],
-        countries: [`Singapore`],
-        colorToken: '--data-3',
-        scores: { enforcement: 2, agentHighRisk: 5, modelTransparency: 4, watermark: 3 },
-        strictness: 2,
-        summary: `堅持不立單一硬性專法，轉而以驗證工具與實作標準領先全球。2026 年 5 月率先發布全球首個《自主 AI Agent 治理架構》(v1.5)，結合 AI Verify 與 Project Moonshot 建立評測體系。`,
-        milestones: `2024/05 發布《GenAI 模型治理架構》（9 大維度）；2026/05 發布《自主 AI Agent 治理架構》(v1.5)，聚焦 Agent 自主權、工具權限邊界、人工介入與連鎖效應四大維度。`,
-        agentAndModelFocus: `全球首創 Agentic AI 治理四大維度、AI Verify 與 Project Moonshot 評測`,
-        enterpriseAction: `建置企業 AI Agent 時直接採用 IMDA v1.5 四大維度作為架構檢查表，並使用 Project Moonshot 進行模型與代理紅隊測試。`
-      },
-      {
-        id: 'cn',
-        name: `中國 (China)`,
-        short: `中國`,
-        regime: 'three-track',
-        regimeLabel: `三軌備案與強內容標識監管`,
-        effectiveDate: `2025-09`,
-        dateDisplay: `2025/09 標識辦法 · 2026/07 擬人化規範`,
-        law: `《生成式 AI 服務管理暫行辦法》、三軌備案登記、標識辦法與擬人化規範`,
-        authority: `國家網信辦 (CAC) 暨相關部委`,
-        coords: [116.4, 39.9],
-        countries: [`China`],
-        colorToken: '--data-4',
-        scores: { enforcement: 5, agentHighRisk: 4, modelTransparency: 5, watermark: 5 },
-        strictness: 5,
-        summary: `深化事前審查與全生命週期執法，形成「算法推薦備案 + 大模型備案 + 大模型登記」三軌合規體系，並針對生成內容顯式／隱式標識與擬人化 AI 互動實施嚴格規範。`,
-        milestones: `2025/09 施行《生成合成內容標識辦法》；2026/07 發布《擬人化互動服務規範》（設防沉迷與真人提示）；截至 2026/08 累計完成 1,112 款大模型備案與 731 款應用登記。`,
-        agentAndModelFocus: `三軌備案登記審查、生成合成內容雙重標識、擬人化 Agent 防沉迷與提示`,
-        enterpriseAction: `對公眾提供服務前必須完成大模型備案或 API 登記，強制落地顯性／隱性浮水印標識，且情感／擬人化 Agent 須設真人提醒與使用時長保護。`
-      },
-      {
-        id: 'kr',
-        name: `韓國 (South Korea)`,
-        short: `韓國`,
-        regime: 'risk-law',
-        regimeLabel: `高影響專法與個資支援轉型`,
-        effectiveDate: `2026-01`,
-        dateDisplay: `2026/01/22 正式生效`,
-        law: `《人工智慧發展與建立信任基礎基本法》（AI 基本法）與 PIPC 第三次個資計畫`,
-        authority: `國家 AI 委員會（直屬總統）、AI 安全研究所、MSIT 與 PIPC`,
-        coords: [126.98, 37.57],
-        countries: [`South Korea`],
-        colorToken: '--data-1',
-        scores: { enforcement: 4, agentHighRisk: 4, modelTransparency: 4, watermark: 5 },
-        strictness: 4,
-        summary: `全球第二部正式生效之綜合性 AI 專法（2026 年 1 月 22 日生效），以「高影響 AI」與「生成式 AI」為雙核心，同時由 PIPC 提供公開資料合法訓練基礎支援產業 AX 轉型。`,
-        milestones: `2024/12 國會通過；2026/01/22 正式生效，確立高影響 AI 告知、深偽水印標籤與安全事故監測；設立國家 AI 委員會與 AI 安全研究所；2026/07 PIPC 發布第三次個人資訊保護基本計畫。`,
-        agentAndModelFocus: `高影響 AI 事先告知、強制深偽水印標籤、安全事故監測通報`,
-        enterpriseAction: `評估服務是否屬於「高影響 AI」，於使用者介面建置事先告知與生成內容水印，並依 PIPC 指引合法化訓練資料來源。`
-      }
-    ];
-
-    const TIMELINE_EVENTS = [
-      { yearGroup: '2025', date: `2025-02`, hub: `歐盟`, title: `歐盟禁用 AI 實踐條款生效`, desc: `全面禁止潛意識操縱、社會信用評分與未經授權之即時生物識別應用。`, cls: '' },
-      { yearGroup: '2025', date: `2025-05`, hub: `日本`, title: `通過《AI 推進法》(Act No. 53)`, desc: `確立創新導向與自願性治理框架，並於 2025 年 9 月全面施行。`, cls: '' },
-      { yearGroup: '2025', date: `2025-08`, hub: `歐盟`, title: `通用 AI (GPAI) 模型義務上路`, desc: `要求基礎模型提供技術文件、遵守著作權規定並執行系統性風險評估。`, cls: '' },
-      { yearGroup: '2025', date: `2025-09`, hub: `中國`, title: `《生成合成內容標識辦法》實施`, desc: `強化 AI 生成文字、影像與音訊之顯性提示與隱性元資料標識義務。`, cls: '' },
-      { yearGroup: '2025', date: `2025-12`, hub: `美國`, title: `白宮簽署 EO 14365 行政命令`, desc: `主張統一國家 AI 政策框架、成立訴訟專案小組以抑制各州零散管制。`, cls: '' },
-      { yearGroup: '2025', date: `2025-12`, hub: `台灣`, title: `立法院三讀通過《人工智慧基本法》`, desc: `於 12 月 23 日三讀通過，確立國科會主導與七大核心治理原則。`, cls: '' },
-      { yearGroup: '2026', date: `2026-01`, hub: `美國加州`, title: `加州 SB 53 前沿模型透明度法生效`, desc: `元旦生效，與 AB 2013（訓練資料揭露）及 SB 574（法律 GenAI 揭露）共同強化州級規範。`, cls: 'milestone-2026' },
-      { yearGroup: '2026', date: `2026-01`, hub: `台灣`, title: `台灣《人工智慧基本法》正式施行`, desc: `1 月 16 日施行，啟動兩年內各部會作用法調適與數發部 AI 風險分類框架。`, cls: 'milestone-2026' },
-      { yearGroup: '2026', date: `2026-01`, hub: `韓國`, title: `韓國《AI 基本法》正式生效`, desc: `1 月 22 日成為全球第二部生效專法，落實高影響 AI 告知、水印與 AI 安全研究所。`, cls: 'milestone-2026' },
-      { yearGroup: '2026', date: `2026-05`, hub: `新加坡`, title: `全球首個《自主 AI Agent 治理架構 v1.5》`, desc: `IMDA 針對 Agent 自主權、工具沙盒、人工介入與連鎖效應建立四大治理維度。`, cls: 'milestone-2026' },
-      { yearGroup: '2026', date: `2026-07`, hub: `日 · 韓 · 中`, title: `日本第二版基本計畫 · PIPC 計畫 · 中國擬人化規範`, desc: `日本擴充算力基建；韓國支援 AX 公開資料訓練；中國針對 AI 伴侶設防沉迷與真人提示。`, cls: 'milestone-2026' },
-      { yearGroup: '2026', date: `2026-09`, hub: `美國加州`, title: `加州簽署 Kill Switch 與第三方審查行政命令`, desc: `要求高能力系統建立獨立第三方評估並具備可驗證之緊急切斷機制。`, cls: 'milestone-2026' },
-      { yearGroup: '2026', date: `2026-12`, hub: `日本`, title: `研擬高性能模型硬性安全監理修正案`, desc: `內閣府 AI 戰略專案小組啟動修法研議，針對前沿模型導入報告與安全義務。`, cls: 'milestone-2026' },
-      { yearGroup: '2027+', date: `2027-12 / 2028-08`, hub: `歐盟`, title: `Digital Omnibus 高風險系統過渡期屆滿`, desc: `歐盟 Annex III（2027/12）與 Annex I（2028/08）高風險 AI 系統全面強制合規。`, cls: 'milestone-future' }
-    ];
-
-    const QUADRANTS = {
-      q1: {
-        title: `Q1 · 個人生產力 Assistant（低自主性 × 隔離對話）`,
-        role: `典型歸屬：AI Assistant（輔助型）`,
-        examples: `會議逐字稿摘要、單次文件翻譯、內部一般信件潤飾。`,
-        risks: `提示詞輸入敏感機密外洩（Shadow AI）、事實性幻覺誤用。`,
-        controls: `採用企業授權合規 API 或內部託管 SLM，關閉訓練資料回傳，明訂員工資料脫敏守則。`
-      },
-      q2: {
-        title: `Q2 · 專業領域協作 Copilot（中度輔助 × 唯讀企業知識）`,
-        role: `典型歸屬：AI Assistant 進階型 / 唯讀 RAG`,
-        examples: `IDE 程式開發輔助（Copilot / Cursor 建議模式）、內部規章 RAG 問答、法務合約初審標註。`,
-        risks: `權限控管不當導致越權讀取機密文件、程式碼安全漏洞或授權疑慮。`,
-        controls: `落實文件層級存取控制（RBAC / ACL）、輸出強制標註來源出處、維持開發者或法務人員人工審查簽核。`
-      },
-      q3: {
-        title: `Q3 · 受控任務型工作流 Agent（高自主性 × 沙盒隔離）`,
-        role: `典型歸屬：受控型 AI Agent`,
-        examples: `客服工單自動分類與草擬回覆、沙盒內自動化資料清洗與定期資安掃描分析。`,
-        risks: `間接提示詞注入（Indirect Prompt Injection）、迴圈執行資源耗盡。`,
-        controls: `嚴格限定工作流狀態機、隔離運作環境並限制 API 寫入白名單，對異常執行次數設自動熔斷上限。`
-      },
-      q4: {
-        title: `Q4 · 跨系統自主執行與多代理協作（高度自主 × 生產系統寫入）`,
-        role: `典型歸屬：高度自主 AI Agent / Multi-Agent A2A`,
-        examples: `自主採購與財務撥款執行、生產環境 CI/CD 自動部署、對外擬人化長期互動代理。`,
-        risks: `多代理錯誤連鎖放大（Cascading Failure）、未授權交易或刪除資料、合規違約與深度偽造風險。`,
-        controls: `強制導入新加坡 IMDA v1.5 四大維度與加州 Kill Switch 緊急切斷、高風險動作雙重人工覆核閘門（Approval Gate）、全鏈路稽核日誌。`
-      }
-    };
-
-    const ARCHETYPES = [
-      {
-        id: 'rag',
-        name: `樣態 01 · 知識檢索助理型`,
-        typeTag: `AI Assistant`,
-        tagCls: `tag-pine`,
-        summary: `連結企業內網向量資料庫回答員工或客戶提問，無外部系統寫入權限。`,
-        risks: `檢索權限外洩（跨部門敏感文件曝光）、過時資訊幻覺。`,
-        presetKey: 'rag'
-      },
-      {
-        id: 'coding',
-        name: `樣態 02 · 研發與 DevOps 協作型`,
-        typeTag: `Copilot / 受控 Agent`,
-        tagCls: `tag-slate`,
-        summary: `整合原生多模態模型於 IDE 生成程式碼、執行單元測試與 PR 審查建議。`,
-        risks: `誤植不安全依賴套件、企業專有原始碼外流或未審查即合併部署。`,
-        presetKey: 'coding'
-      },
-      {
-        id: 'mcp-finance',
-        name: `樣態 03 · 跨系統 MCP 流程代理型`,
-        typeTag: `自主 AI Agent`,
-        tagCls: `tag-red`,
-        summary: `透過標準化 MCP 介面串接 ERP、財務與採購系統，自主比對發票並發起付款或調撥。`,
-        risks: `高權限 Token 被注入指令劫持、不可逆財務損失、跨系統權限擴散。`,
-        presetKey: 'mcp-finance'
-      },
-      {
-        id: 'persona',
-        name: `樣態 04 · 對外擬人互動與決策型`,
-        typeTag: `Customer-Facing Agent`,
-        tagCls: `tag-amber`,
-        summary: `具備長期對話記憶與情緒擬人互動能力，直接面向一般消費者提供顧問、陪伴或核保服務。`,
-        risks: `觸發中國擬人化防沉迷／標識規範、歐盟／韓國高影響 AI 告知與深偽水印義務。`,
-        presetKey: 'persona'
-      },
-      {
-        id: 'multi-a2a',
-        name: `樣態 05 · 多代理 A2A 生態協同型`,
-        typeTag: `Multi-Agent System`,
-        tagCls: `tag-red`,
-        summary: `由規劃 Agent、執行 Agent 與查核 Agent 透過 A2A 協定自主溝通並調度外部供應鏈服務。`,
-        risks: `代理間目標漂移與連鎖錯誤（Cascading Failure）、責任歸屬模糊、缺乏人工剎車。`,
-        presetKey: 'multi-a2a'
-      }
-    ];
-
-    const RISK_FACTORS = [
-      {
-        id: 'autonomy',
-        code: `F1`,
-        name: `AI 自主性 (AI Autonomy)`,
-        weight: 0.20,
-        desc: `衡量 AI 從被動回應提示到自主拆解目標、規劃步驟與執行決策的程度。`,
-        options: [
-          { score: 1, label: `L1 · 純人工觸發`, detail: `單輪建議輸出，無任何自動執行權` },
-          { score: 2, label: `L2 · 建議與草擬`, detail: `可多步檢索彙整，須人工點選確認` },
-          { score: 3, label: `L3 · 條件式自主`, detail: `預設工作流內自動執行，異常才升級` },
-          { score: 4, label: `L4 · 高度自主規劃`, detail: `自主拆解目標並發起跨系統／A2A 動作` }
-        ]
-      },
-      {
-        id: 'model',
-        code: `F2`,
-        name: `AI 模型合規與部署 (Model Compliance & Deployment)`,
-        weight: 0.10,
-        desc: `評估底層基礎模型或 SLM 之來源透明度、法規備案／GPAI 遵循及企業託管控制力。`,
-        options: [
-          { score: 1, label: `L1 · 企業專有託管`, detail: `私有雲／地端受控 SLM，完整版控` },
-          { score: 2, label: `L2 · 合規商業 API`, detail: `具 GPAI／SOC2／零資料留存協議` },
-          { score: 3, label: `L3 · 自建開源微調`, detail: `如 DeepSeek-R1 等開源權重自架需自負合規` },
-          { score: 4, label: `L4 · 未經審查外部模型`, detail: `Shadow AI 或未具區域備案／透明揭露模型` }
-        ]
-      },
-      {
-        id: 'data',
-        code: `F3`,
-        name: `資料敏感度 (Data Sensitivity)`,
-        weight: 0.15,
-        desc: `評估 AI 處理、檢索或傳遞之訓練／推論資料機密等級與個資風險。`,
-        options: [
-          { score: 1, label: `L1 · 公開非機密`, detail: `公開行銷、公開法規或脫敏測試資料` },
-          { score: 2, label: `L2 · 內部一般業務`, detail: `非機密內部流程文件與一般專案筆記` },
-          { score: 3, label: `L3 · 核心營業秘密`, detail: `未公開財務、原始碼或客戶合約智財` },
-          { score: 4, label: `L4 · 敏感個資／生物特徵`, detail: `PII、金融交易、醫療紀錄或生物識別` }
-        ]
-      },
-      {
-        id: 'env',
-        code: `F4`,
-        name: `運作環境獨立性 (Environment Isolation)`,
-        weight: 0.15,
-        desc: `評估 AI 執行環境與企業核心網路、生產資料庫及外部網路的隔離強度。`,
-        options: [
-          { score: 1, label: `L1 · 完全沙盒隔離`, detail: `離線或單機容器測試，不連生產網` },
-          { score: 2, label: `L2 · 受控內網區段`, detail: `企業內網單一應用域，具防火牆隔離` },
-          { score: 3, label: `L3 · 跨系統有限橋接`, detail: `透過 API Gateway 連接多個業務系統` },
-          { score: 4, label: `L4 · 直連核心生產與公網`, detail: `直接部署於核心生產環境並對外網開放` }
-        ]
-      },
-      {
-        id: 'interface',
-        code: `F5`,
-        name: `介面與系統權限 (Interface & System Permissions)`,
-        weight: 0.15,
-        desc: `評估 AI 透過 MCP、Plugin 或 API 帳號所能執行的操作權限深度。`,
-        options: [
-          { score: 1, label: `L1 · 無外部介面`, detail: `僅文字／多模態對話視窗輸出，無工具調用` },
-          { score: 2, label: `L2 · 唯讀查詢 (Read-Only)`, detail: `僅可查詢向量庫或內部儀表板，不可寫入` },
-          { score: 3, label: `L3 · 受限建立／草稿`, detail: `可建立工單或草稿，無法刪除或授權交易` },
-          { score: 4, label: `L4 · 高權限讀寫／交易`, detail: `具系統變更、撥款、刪除或跨代理 MCP 權限` }
-        ]
-      },
-      {
-        id: 'impact',
-        code: `F6`,
-        name: `服務對象與影響範圍 (User Scope & Impact)`,
-        weight: 0.10,
-        desc: `對應歐盟高風險／韓國高影響 AI 界定：評估受影響對象與決策是否涉及重大權益。`,
-        options: [
-          { score: 1, label: `L1 · 內部少數試用`, detail: `限定特定團隊內部效率試點` },
-          { score: 2, label: `L2 · 企業全員內部使用`, detail: `不直接面向外部客戶或重大權益評分` },
-          { score: 3, label: `L3 · 外部一般消費者`, detail: `公開客服或行銷互動，具品牌與標識責任` },
-          { score: 4, label: `L4 · 重大權益／關鍵領域`, detail: `涉及醫療、金融授信、招募、法律或基礎設施` }
-        ]
-      },
-      {
-        id: 'reversibility',
-        code: `F7`,
-        name: `幻覺容錯度與可逆性 (Error Tolerance & Reversibility)`,
-        weight: 0.10,
-        desc: `評估當模型產生幻覺或 Agent 執行偏差時，錯誤能否即時復原及代價高低。`,
-        options: [
-          { score: 1, label: `L1 · 可即時無痛復原`, detail: `人工一眼識別修改，無實質業務損害` },
-          { score: 2, label: `L2 · 具中度重工成本`, detail: `需回溯修正流程或重新審核文件` },
-          { score: 3, label: `L3 · 顯著營運與商譽風險`, detail: `錯誤對外發布或引發系統短暫中斷` },
-          { score: 4, label: `L4 · 不可逆重大損害`, detail: `造成資金流失、資安破口、違約或人身風險` }
-        ]
-      },
-      {
-        id: 'oversight',
-        code: `F8`,
-        name: `透明度與緊急介入機制 (Transparency & Kill Switch)`,
-        weight: 0.05,
-        desc: `評估推論軌跡稽核、AI 標識浮水印以及事中人工接管／緊急切斷機制之完備度。`,
-        options: [
-          { score: 1, label: `L1 · 完備稽核與剎車`, detail: `全鏈路日誌、明確 AI 標識與一鍵 Kill Switch` },
-          { score: 2, label: `L2 · 具備基本紀錄與提示`, detail: `留存呼叫紀錄並標註 AI 生成，手動停用` },
-          { score: 3, label: `L3 · 僅片段紀錄無即時剎車`, detail: `缺乏每步推理軌跡或外部標識不完整` },
-          { score: 4, label: `L4 · 黑箱運作且無介入機制`, detail: `無決策日誌、無 AI 告知且無法即時中斷` }
-        ]
-      }
-    ];
-
-    const PRESETS = {
-      'rag': {
-        name: `企業內部知識庫 RAG 輔助助理`,
-        markets: ['tw', 'us'],
-        scores: { autonomy: 1, model: 2, data: 2, env: 2, interface: 2, impact: 2, reversibility: 1, oversight: 1 }
-      },
-      'coding': {
-        name: `軟體工程 Coding Copilot（受控開發環境）`,
-        markets: ['tw', 'us', 'eu'],
-        scores: { autonomy: 2, model: 2, data: 3, env: 2, interface: 3, impact: 2, reversibility: 2, oversight: 2 }
-      },
-      'mcp-finance': {
-        name: `跨系統財務對帳與採購 MCP Agent`,
-        markets: ['tw', 'eu', 'sg'],
-        scores: { autonomy: 4, model: 2, data: 3, env: 3, interface: 4, impact: 3, reversibility: 4, oversight: 2 }
-      },
-      'persona': {
-        name: `對外多語擬人化 AI 客服與金融顧問代理`,
-        markets: ['tw', 'cn', 'kr', 'eu'],
-        scores: { autonomy: 3, model: 2, data: 4, env: 4, interface: 3, impact: 4, reversibility: 3, oversight: 3 }
-      },
-      'multi-a2a': {
-        name: `多代理 A2A 供應鏈自主調度生態`,
-        markets: ['us', 'eu', 'sg', 'jp'],
-        scores: { autonomy: 4, model: 3, data: 3, env: 4, interface: 4, impact: 4, reversibility: 4, oversight: 3 }
-      }
-    };
-
-    // Application State
-    let appState = {
-      selectedHubId: 'tw',
-      regimeFilter: 'all',
-      tableSort: { key: 'strictness', dir: 'desc' },
-      timelineFilter: 'all',
-      selectedQuadrant: 'q4',
-      selectedArchetype: 'mcp-finance',
-      assessment: {
-        usecaseName: PRESETS['mcp-finance'].name,
-        markets: [...PRESETS['mcp-finance'].markets],
-        scores: { ...PRESETS['mcp-finance'].scores }
-      },
-      savedScenarios: []
-    };
-
-    let hubChartInstance = null;
-    let radarChartInstance = null;
-    let mapSvgSelection = null;
-    let worldCountriesGeo = null;
-
-    // Persist helper via Gemini Notebook Shim API
     async function persistState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         try {
           await window.notebookAppApi.setAppState({
-            selectedHubId: appState.selectedHubId,
-            assessment: appState.assessment,
-            savedScenarios: appState.savedScenarios
+            activeRegime: appState.activeRegime,
+            selectedJurisdictionId: appState.selectedJurisdictionId,
+            activeMilestoneYear: appState.activeMilestoneYear,
+            openAccordions: appState.openAccordions,
+            activeMatrixCat: appState.activeMatrixCat,
+            activePreset: appState.activePreset,
+            riskScores: appState.riskScores
           });
-        } catch (e) {
-          // Ignore non-fatal host serialization errors cleanly
+        } catch (err) {
+          /* Ignore persistence transport error in preview */
         }
       }
     }
 
-    // Hoisted interaction handlers
-    function filterRegime(val) {
-      appState.regimeFilter = val;
-      const filtered = getFilteredHubs();
-      if (filtered.length > 0 && !filtered.some(h => h.id === appState.selectedHubId)) {
-        appState.selectedHubId = filtered[0].id;
+    /* ============================================================
+       NAVIGATION & SCROLL HELPERS
+       ============================================================ */
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
       }
-      renderHubPills();
-      renderHubDetail();
-      renderHubTable();
-      updateMapHighlights();
     }
 
-    function selectHub(hubId) {
-      appState.selectedHubId = hubId;
-      renderHubPills();
-      renderHubDetail();
-      renderHubTable();
-      updateMapHighlights();
-      persistState();
+    /* ============================================================
+       SECTION 01: MAP & OVERVIEW TABLE
+       ============================================================ */
+    function getRegimeColor(regime) {
+      if (regime === `risk-hard`) return getCssToken(`--data-1`);
+      if (regime === `basic-law`) return getCssToken(`--data-3`);
+      if (regime === `dual-track`) return getCssToken(`--data-4`);
+      return getCssToken(`--data-2`);
     }
 
-    function sortHubTable(key) {
-      if (appState.tableSort.key === key) {
-        appState.tableSort.dir = appState.tableSort.dir === 'asc' ? 'desc' : 'asc';
-      } else {
-        appState.tableSort.key = key;
-        appState.tableSort.dir = key === 'strictness' ? 'desc' : 'asc';
-      }
-      renderHubTable();
-    }
+    function renderMap() {
+      const mapEl = document.getElementById(`global-map`);
+      if (!mapEl || typeof Plotly === `undefined`) return;
 
-    function filterTimeline(yearKey, btnEl) {
-      appState.timelineFilter = yearKey;
-      const buttons = document.querySelectorAll('[data-year]');
-      buttons.forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderTimeline();
-    }
+      const filtered = appState.activeRegime === `all`
+        ? JURISDICTIONS
+        : JURISDICTIONS.filter(j => j.regime === appState.activeRegime);
 
-    function selectQuadrant(qKey) {
-      appState.selectedQuadrant = qKey;
-      const cells = document.querySelectorAll('.quadrant-cell');
-      cells.forEach(c => {
-        c.classList.toggle('active', c.dataset.quad === qKey);
-      });
-      renderQuadrantDetail();
-    }
-
-    function loadArchetypeToEngine(archetypeId) {
-      const arch = ARCHETYPES.find(a => a.id === archetypeId);
-      if (!arch) return;
-      appState.selectedArchetype = archetypeId;
-      renderArchetypes();
-      const presetSelect = document.getElementById('preset-select');
-      if (presetSelect && PRESETS[arch.presetKey]) {
-        presetSelect.value = PRESETS[arch.presetKey] ? arch.presetKey : 'custom';
-      }
-      applyPreset(arch.presetKey);
-      const riskSec = document.getElementById('sec-risk');
-      if (riskSec) riskSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function updateUsecaseName(val) {
-      appState.assessment.usecaseName = val;
-      const presetSelect = document.getElementById('preset-select');
-      if (presetSelect) presetSelect.value = 'custom';
-      persistState();
-    }
-
-    function applyPreset(presetKey) {
-      if (!PRESETS[presetKey]) return;
-      const p = PRESETS[presetKey];
-      appState.assessment = {
-        usecaseName: p.name,
-        markets: [...p.markets],
-        scores: { ...p.scores }
-      };
-      const nameInput = document.getElementById('usecase-name');
-      if (nameInput) nameInput.value = p.name;
-      renderMarketToggles();
-      renderFactorInputs();
-      evaluateRiskEngine();
-      setStatusMessage(`已載入情境範本：「${p.name}」`);
-      persistState();
-    }
-
-    function toggleMarket(hubId) {
-      const idx = appState.assessment.markets.indexOf(hubId);
-      if (idx >= 0) {
-        if (appState.assessment.markets.length > 1) {
-          appState.assessment.markets.splice(idx, 1);
-        } else {
-          setStatusMessage(`至少需保留一個目標部署司法管轄區。`);
-          return;
-        }
-      } else {
-        appState.assessment.markets.push(hubId);
-      }
-      renderMarketToggles();
-      evaluateRiskEngine();
-      persistState();
-    }
-
-    function setFactorScore(factorId, score) {
-      appState.assessment.scores[factorId] = score;
-      const presetSelect = document.getElementById('preset-select');
-      if (presetSelect) presetSelect.value = 'custom';
-      renderFactorInputs();
-      evaluateRiskEngine();
-      persistState();
-    }
-
-    function saveCurrentScenario() {
-      const title = (appState.assessment.usecaseName || '').trim() || `未命名 AI 應用 (${appState.savedScenarios.length + 1})`;
-      const computed = computeRiskMetrics();
-      const entry = {
-        id: 'sc_' + Date.now(),
-        name: title,
-        totalScore: computed.totalScore,
-        levelLabel: computed.levelLabel,
-        markets: [...appState.assessment.markets],
-        scores: { ...appState.assessment.scores }
-      };
-      const existingIdx = appState.savedScenarios.findIndex(s => s.name === title);
-      if (existingIdx >= 0) {
-        appState.savedScenarios[existingIdx] = entry;
-      } else {
-        appState.savedScenarios.unshift(entry);
-        if (appState.savedScenarios.length > 8) appState.savedScenarios.pop();
-      }
-      renderSavedScenarios();
-      setStatusMessage(`已儲存「${title}」（風險分級：${computed.levelLabel}，${computed.totalScore} 分）。`);
-      persistState();
-    }
-
-    function loadSavedScenario(scenarioId) {
-      const sc = appState.savedScenarios.find(s => s.id === scenarioId);
-      if (!sc) return;
-      appState.assessment = {
-        usecaseName: sc.name,
-        markets: [...sc.markets],
-        scores: { ...sc.scores }
-      };
-      const nameInput = document.getElementById('usecase-name');
-      if (nameInput) nameInput.value = sc.name;
-      const presetSelect = document.getElementById('preset-select');
-      if (presetSelect) presetSelect.value = 'custom';
-      renderMarketToggles();
-      renderFactorInputs();
-      evaluateRiskEngine();
-      renderSavedScenarios();
-      setStatusMessage(`已載入已儲存清冊：「${sc.name}」。`);
-    }
-
-    function resetRiskEngine(btn) {
-      if (btn && btn.dataset.armed !== 'true') {
-        btn.dataset.armed = 'true';
-        btn.textContent = `再次點擊確認重設`;
-        setStatusMessage(`請再點擊一次「重設」按鈕，以恢復預設 MCP Agent 評估參數。`);
-        return;
-      }
-      if (btn) {
-        btn.dataset.armed = 'false';
-        btn.textContent = `重設為預設值`;
-      }
-      const presetSelect = document.getElementById('preset-select');
-      if (presetSelect) presetSelect.value = 'mcp-finance';
-      applyPreset('mcp-finance');
-    }
-
-    function exportComplianceReport() {
-      const m = computeRiskMetrics();
-      const lines = [
-        `欄位,內容`,
-        `應用系統名稱,"${(appState.assessment.usecaseName || '').replace(/"/g, '""')}"`,
-        `應用型態判定,"${m.appType}"`,
-        `綜合風險等級,"${m.levelLabel}"`,
-        `加權風險總分,"${m.totalScore} / 100"`,
-        `目標營運樞紐,"${appState.assessment.markets.map(id => {
-          const h = HUB_DATA.find(x => x.id === id);
-          return h ? h.short : id;
-        }).join(' / ')}"`
-      ];
-      RISK_FACTORS.forEach(f => {
-        const val = appState.assessment.scores[f.id] || 1;
-        const opt = f.options.find(o => o.score === val);
-        lines.push(`"${f.code} ${f.name}","${val}/4 - ${opt ? opt.label : ''}"`);
-      });
-      m.triggers.forEach((t, idx) => {
-        lines.push(`"跨國法規預警 ${idx + 1}","${t.replace(/<[^>]+>/g, '').replace(/"/g, '""')}"`);
-      });
-      m.controls.forEach((c, idx) => {
-        lines.push(`"企業治理與技術護欄 ${idx + 1}","${c.replace(/<[^>]+>/g, '').replace(/"/g, '""')}"`);
-      });
-
-      const csvContent = '\uFEFF' + lines.join('\n');
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
-        window.notebookAppApi.triggerFileDownload({
-          content: csvContent,
-          contentType: 'text/csv',
-          encoding: 'UTF-8',
-          filename: `ai_2_0_risk_compliance_report.csv`
+      try {
+        Plotly.setPlotConfig({
+          topojsonURL: `https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/`
         });
-        setStatusMessage(`已匯出 CSV 合規評估報告。`);
-      } else {
-        setStatusMessage(`已備妥報告內容（共 ${lines.length} 列）。`);
-      }
-    }
 
-    function setStatusMessage(msg) {
-      const el = document.getElementById('engine-status-msg');
-      if (el) el.textContent = msg;
-    }
+        const lats = filtered.map(j => j.lat);
+        const lons = filtered.map(j => j.lon);
+        const texts = filtered.map(j => `${j.name} (${j.code})<br>${j.regimeLabel}<br>${j.keyHeadlineDate}`);
+        const colors = filtered.map(j => getRegimeColor(j.regime));
+        const sizes = filtered.map(j => j.id === appState.selectedJurisdictionId ? 20 : 13);
+        const lineWidths = filtered.map(j => j.id === appState.selectedJurisdictionId ? 3 : 1.5);
 
-    function getFilteredHubs() {
-      if (appState.regimeFilter === 'all') return HUB_DATA;
-      return HUB_DATA.filter(h => h.regime === appState.regimeFilter);
-    }
-
-    // Renderers
-    function renderHubPills() {
-      const wrap = document.getElementById('hub-selector-pills');
-      if (!wrap) return;
-      const filtered = getFilteredHubs();
-      wrap.innerHTML = filtered.map(h => {
-        const active = h.id === appState.selectedHubId;
-        return `<button type="button" class="btn-pill ${active ? 'active' : ''}" aria-pressed="${active}" onclick="selectHub('${h.id}')">${h.short}</button>`;
-      }).join('');
-    }
-
-    function renderHubDetail() {
-      const panel = document.getElementById('hub-detail-panel');
-      if (!panel) return;
-      const h = HUB_DATA.find(item => item.id === appState.selectedHubId) || HUB_DATA[0];
-      const tagClass = h.strictness >= 4 ? (h.id === 'cn' ? 'tag-red' : 'tag-slate') : 'tag-pine';
-      panel.innerHTML = `
-        <div class="hub-detail-header">
-          <div>
-            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">${h.dateDisplay}</div>
-            <h3 class="hub-title">${h.name}</h3>
-          </div>
-          <span class="tag ${tagClass}">${h.regimeLabel}</span>
-        </div>
-        <dl class="hub-kv-list">
-          <div class="hub-kv-item">
-            <dt class="hub-kv-term">核心法案與治理架構</dt>
-            <dd class="hub-kv-desc"><strong>${h.law}</strong><br><span style="color: var(--on-surface-variant);">主管機關：${h.authority}</span></dd>
-          </div>
-          <div class="hub-kv-item">
-            <dt class="hub-kv-term">2025–2026 關鍵立法與監理進程</dt>
-            <dd class="hub-kv-desc">${h.summary}<br><span style="color: var(--on-surface-variant);">${h.milestones}</span></dd>
-          </div>
-          <div class="hub-kv-item">
-            <dt class="hub-kv-term">Agent / 模型與標識重點</dt>
-            <dd class="hub-kv-desc">${h.agentAndModelFocus}</dd>
-          </div>
-          <div class="hub-kv-item">
-            <dt class="hub-kv-term">企業合規落地建議</dt>
-            <dd class="hub-kv-desc">${h.enterpriseAction}</dd>
-          </div>
-        </dl>
-      `;
-    }
-
-    function renderHubTable() {
-      const tbody = document.getElementById('hub-table-body');
-      if (!tbody) return;
-      const list = [...getFilteredHubs()];
-      const { key, dir } = appState.tableSort;
-      list.sort((a, b) => {
-        const av = a[key];
-        const bv = b[key];
-        if (typeof av === 'number' && typeof bv === 'number') {
-          return dir === 'asc' ? av - bv : bv - av;
-        }
-        return dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
-      });
-
-      tbody.innerHTML = list.map(h => {
-        const selected = h.id === appState.selectedHubId;
-        const stars = '●'.repeat(h.strictness) + '○'.repeat(5 - h.strictness);
-        return `
-          <tr class="${selected ? 'row-selected' : ''}" onclick="selectHub('${h.id}')" style="cursor: pointer;">
-            <td><strong>${h.short}</strong></td>
-            <td style="font-family: var(--font-label); white-space: nowrap;">${h.effectiveDate}</td>
-            <td>${h.law}</td>
-            <td style="font-family: var(--font-label); white-space: nowrap;" aria-label="強制力 ${h.strictness} / 5">${stars} (${h.strictness})</td>
-            <td>${h.agentAndModelFocus}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderHubChart() {
-      const canvas = document.getElementById('hub-comparison-chart');
-      if (!canvas || typeof Chart === 'undefined') return;
-      const labels = HUB_DATA.map(h => h.short);
-      if (hubChartInstance) hubChartInstance.destroy();
-      hubChartInstance = new Chart(canvas, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: `法規強制力`,
-              data: HUB_DATA.map(h => h.scores.enforcement),
-              backgroundColor: cssToken('--data-1')
-            },
-            {
-              label: `Agent / 高風險規範`,
-              data: HUB_DATA.map(h => h.scores.agentHighRisk),
-              backgroundColor: cssToken('--data-2')
-            },
-            {
-              label: `模型備案與透明度`,
-              data: HUB_DATA.map(h => h.scores.modelTransparency),
-              backgroundColor: cssToken('--data-3')
-            },
-            {
-              label: `深偽水印與標識`,
-              data: HUB_DATA.map(h => h.scores.watermark),
-              backgroundColor: cssToken('--data-4')
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            y: {
-              beginAtZero: true,
-              max: 5,
-              ticks: { stepSize: 1, color: cssToken('--on-surface-variant') },
-              grid: { color: cssToken('--outline-variant') }
-            },
-            x: {
-              ticks: { color: cssToken('--on-surface') },
-              grid: { display: false }
-            }
+        const trace = {
+          type: `scattergeo`,
+          mode: `markers+text`,
+          lat: lats,
+          lon: lons,
+          text: filtered.map(j => `${j.name}`),
+          textposition: filtered.map(j => j.id === `kr` ? `top right` : j.id === `tw` ? `bottom right` : j.id === `jp` ? `top right` : `top center`),
+          textfont: {
+            family: `Noto Sans TC, Plus Jakarta Sans, sans-serif`,
+            size: 11,
+            color: getCssToken(`--on-surface`)
           },
-          plugins: {
-            legend: {
-              position: 'bottom',
-              labels: { color: cssToken('--on-surface'), boxWidth: 12 }
+          hovertext: texts,
+          hoverinfo: `text`,
+          customdata: filtered.map(j => j.id),
+          marker: {
+            size: sizes,
+            color: colors,
+            line: {
+              color: getCssToken(`--surface-container-low`),
+              width: lineWidths
             }
           }
-        }
-      });
-    }
+        };
 
-    function initWorldMap() {
-      const svgEl = document.getElementById('world-map-svg');
-      const statusEl = document.getElementById('map-status-text');
-      if (!svgEl || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+        const layout = {
+          margin: { t: 8, b: 8, l: 8, r: 8 },
+          paper_bgcolor: `transparent`,
+          geo: {
+            projection: { type: `natural earth` },
+            showland: true,
+            landcolor: getCssToken(`--map-land`),
+            showocean: true,
+            oceancolor: getCssToken(`--map-ocean`),
+            showcountries: true,
+            countrycolor: getCssToken(`--outline-subtle`),
+            countrywidth: 0.7,
+            showcoastlines: true,
+            coastlinecolor: getCssToken(`--outline-subtle`),
+            coastlinewidth: 0.7,
+            framecolor: getCssToken(`--outline-variant`),
+            lataxis: { range: [-15, 72] },
+            lonaxis: { range: [-135, 160] }
+          }
+        };
 
-      const width = 760;
-      const height = 380;
-      mapSvgSelection = d3.select(svgEl).attr('viewBox', `0 0 ${width} ${height}`);
-
-      const projection = d3.geoNaturalEarth1().scale(142).translate([width / 2, height / 2 + 16]);
-      const path = d3.geoPath(projection);
-
-      mapSvgSelection.append('path')
-        .datum({ type: 'Sphere' })
-        .attr('d', path)
-        .attr('fill', cssToken('--map-ocean'));
-
-      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
-        .then(r => {
-          if (!r.ok) throw new Error('Network response error');
-          return r.json();
-        })
-        .then(topo => {
-          worldCountriesGeo = topojson.feature(topo, topo.objects.countries);
-
-          mapSvgSelection.append('g')
-            .attr('class', 'countries-layer')
-            .selectAll('path')
-            .data(worldCountriesGeo.features)
-            .join('path')
-            .attr('d', path)
-            .attr('stroke', cssToken('--map-border'))
-            .attr('stroke-width', 0.6)
-            .attr('fill', d => getCountryFill(d.properties.name))
-            .style('cursor', d => findHubByCountry(d.properties.name) ? 'pointer' : 'default')
-            .on('click', (event, d) => {
-              const hub = findHubByCountry(d.properties.name);
-              if (hub) selectHub(hub.id);
-            });
-
-          // Interactive Hub Pins (ensures Singapore, Taiwan, South Korea, Brussels are large clickable targets)
-          const pinGroup = mapSvgSelection.append('g').attr('class', 'hub-pins');
-          const pins = pinGroup.selectAll('g')
-            .data(HUB_DATA)
-            .join('g')
-            .attr('transform', d => {
-              const pt = projection(d.coords);
-              return `translate(${pt[0]}, ${pt[1]})`;
-            })
-            .style('cursor', 'pointer')
-            .attr('tabindex', '0')
-            .attr('role', 'button')
-            .attr('aria-label', d => `選取${d.name}`)
-            .on('click', (event, d) => selectHub(d.id))
-            .on('keydown', (event, d) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                selectHub(d.id);
-              }
-            });
-
-          pins.append('circle')
-            .attr('r', 13)
-            .attr('fill', 'transparent');
-
-          pins.append('circle')
-            .attr('class', 'pin-dot')
-            .attr('r', 6)
-            .attr('stroke', cssToken('--on-surface'))
-            .attr('stroke-width', 1.5);
-
-          pins.append('text')
-            .attr('y', -10)
-            .attr('text-anchor', 'middle')
-            .attr('font-size', '11px')
-            .attr('font-weight', '700')
-            .attr('fill', cssToken('--on-surface'))
-            .text(d => d.short);
-
-          updateMapHighlights();
-        })
-        .catch(() => {
-          if (statusEl) statusEl.textContent = `向量圖資離線降級模式：請使用上方樞紐按鈕切換`;
-          renderFallbackHubNodes(projection);
+        Plotly.newPlot(mapEl, [trace], layout, { responsive: true, displayModeBar: false });
+        mapEl.on(`plotly_click`, function (data) {
+          if (data && data.points && data.points[0] && data.points[0].customdata) {
+            selectJurisdiction(data.points[0].customdata);
+          }
         });
+      } catch (e) {
+        mapEl.innerHTML = `<div style="padding:var(--space-lg); color:var(--on-surface-variant);">向量地圖載入異常，請直接於右側比較表選取司法管轄區。</div>`;
+      }
     }
 
-    function renderFallbackHubNodes(projection) {
-      if (!mapSvgSelection) return;
-      const pinGroup = mapSvgSelection.append('g').attr('class', 'hub-pins');
-      const pins = pinGroup.selectAll('g')
-        .data(HUB_DATA)
-        .join('g')
-        .attr('transform', d => {
-          const pt = projection(d.coords);
-          return `translate(${pt[0]}, ${pt[1]})`;
-        })
-        .style('cursor', 'pointer')
-        .on('click', (event, d) => selectHub(d.id));
-
-      pins.append('circle')
-        .attr('class', 'pin-dot')
-        .attr('r', 8)
-        .attr('stroke', cssToken('--on-surface'))
-        .attr('stroke-width', 1.5);
-
-      pins.append('text')
-        .attr('y', -12)
-        .attr('text-anchor', 'middle')
-        .attr('font-size', '12px')
-        .attr('font-weight', '700')
-        .attr('fill', cssToken('--on-surface'))
-        .text(d => d.short);
-
-      updateMapHighlights();
-    }
-
-    function findHubByCountry(countryName) {
-      if (!countryName) return null;
-      return HUB_DATA.find(h => h.countries.includes(countryName)) || null;
-    }
-
-    function getCountryFill(countryName) {
-      const hub = findHubByCountry(countryName);
-      if (!hub) return cssToken('--map-land');
-      const filteredIds = getFilteredHubs().map(h => h.id);
-      if (!filteredIds.includes(hub.id)) return cssToken('--data-context');
-      if (hub.id === appState.selectedHubId) return cssToken('--primary-container');
-      return cssToken(hub.colorToken);
-    }
-
-    function updateMapHighlights() {
-      if (!mapSvgSelection) return;
-      const filteredIds = getFilteredHubs().map(h => h.id);
-
-      mapSvgSelection.selectAll('.countries-layer path')
-        .attr('fill', d => getCountryFill(d.properties.name));
-
-      mapSvgSelection.selectAll('.hub-pins g')
-        .attr('opacity', d => filteredIds.includes(d.id) ? 1 : 0.35);
-
-      mapSvgSelection.selectAll('.hub-pins .pin-dot')
-        .attr('r', d => d.id === appState.selectedHubId ? 8 : 5.5)
-        .attr('fill', d => d.id === appState.selectedHubId ? cssToken('--primary-container') : cssToken('--surface-container-low'));
-    }
-
-    function renderTimeline() {
-      const wrap = document.getElementById('timeline-container');
-      if (!wrap) return;
-      const list = appState.timelineFilter === 'all'
-        ? TIMELINE_EVENTS
-        : TIMELINE_EVENTS.filter(ev => ev.yearGroup === appState.timelineFilter);
-
-      wrap.innerHTML = list.map(ev => `
-        <article class="timeline-item ${ev.cls}">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
-            <span class="timeline-date">${ev.date}</span>
-            <span class="tag tag-stone">${ev.hub}</span>
-          </div>
-          <strong style="font-size: 0.9375rem;">${ev.title}</strong>
-          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">${ev.desc}</p>
-        </article>
-      `).join('');
-    }
-
-    function renderQuadrantDetail() {
-      const box = document.getElementById('quadrant-detail-box');
+    function renderMapFocusSummary() {
+      const box = document.getElementById(`map-focus-summary`);
       if (!box) return;
-      const q = QUADRANTS[appState.selectedQuadrant] || QUADRANTS.q4;
+      const j = JURISDICTIONS.find(item => item.id === appState.selectedJurisdictionId) || JURISDICTIONS[0];
       box.innerHTML = `
-        <div class="hub-kv-term">${q.title} · ${q.role}</div>
-        <p style="margin: 0 0 var(--space-xs) 0; font-size: 0.875rem;"><strong>典型應用：</strong>${q.examples}</p>
-        <p style="margin: 0 0 var(--space-xs) 0; font-size: 0.875rem;"><strong>主要風險：</strong>${q.risks}</p>
-        <p style="margin: 0; font-size: 0.875rem;"><strong>建議控管：</strong>${q.controls}</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <div>
+            <span class="jurisdiction-code">${j.code}</span>
+            <strong style="margin-left:var(--space-xs); font-size:1rem;">${j.name}（${j.enName}）</strong>
+          </div>
+          <span class="tag ${j.regimeTagClass}">${j.regimeLabel}</span>
+        </div>
+        <p style="margin:0 0 var(--space-sm) 0; font-size:0.875rem; color:var(--on-surface); line-height:1.55;">${j.summary}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openCountryModal('${j.id}')">開啟 ${j.name} 完整子層檔案</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="jumpToCountryAccordion('${j.id}')">跳至 2025–2028 里程碑展開列</button>
+        </div>
       `;
     }
 
-    function renderArchetypes() {
-      const grid = document.getElementById('archetype-grid');
-      if (!grid) return;
-      grid.innerHTML = ARCHETYPES.map(arch => {
-        const isSel = appState.selectedArchetype === arch.id;
+    function renderOverviewTable() {
+      const tbody = document.getElementById(`overview-table-body`);
+      if (!tbody) return;
+      const filtered = appState.activeRegime === `all`
+        ? JURISDICTIONS
+        : JURISDICTIONS.filter(j => j.regime === appState.activeRegime);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="padding:var(--space-lg); text-align:center; color:var(--on-surface-variant);">目前篩選條件無符合之管轄區，請切換「全部管轄區」。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(j => {
+        const isSel = j.id === appState.selectedJurisdictionId;
         return `
-          <article class="archetype-card ${isSel ? 'selected' : ''}">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-xs);">
-                <span class="tag ${arch.tagCls}">${arch.typeTag}</span>
+          <tr class="${isSel ? `is-selected` : ``}" onclick="selectJurisdiction('${j.id}')">
+            <td>
+              <div class="jurisdiction-name">
+                <span class="jurisdiction-code">${j.code}</span>
+                <span>${j.name}</span>
               </div>
-              <h4 style="margin: 0 0 var(--space-xs) 0; font-size: 0.9375rem;">${arch.name}</h4>
-              <p style="margin: 0 0 var(--space-xs) 0; font-size: 0.8125rem; color: var(--on-surface-variant);">${arch.summary}</p>
-              <p style="margin: 0; font-size: 0.8125rem;"><strong>風險焦點：</strong>${arch.risks}</p>
-            </div>
-            <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="loadArchetypeToEngine('${arch.id}')">
-              套用至八大因子評估
-            </button>
-          </article>
+              <div style="font-size:0.75rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">${j.enName}</div>
+            </td>
+            <td>
+              <span class="tag ${j.regimeTagClass}" style="margin-bottom:var(--space-xs);">${j.regimeLabel}</span>
+              <div style="font-size:0.8rem; color:var(--on-surface-variant);">${j.authority}</div>
+            </td>
+            <td style="font-size:0.82rem;">${j.laws[0]}</td>
+            <td><span class="tag tag-mono">${j.keyHeadlineDate}</span></td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); openCountryModal('${j.id}')">檔案</button>
+            </td>
+          </tr>
         `;
-      }).join('');
+      }).join(``);
     }
 
-    function renderMarketToggles() {
-      const wrap = document.getElementById('market-toggles');
-      if (!wrap) return;
-      wrap.innerHTML = HUB_DATA.map(h => {
-        const active = appState.assessment.markets.includes(h.id);
-        return `<button type="button" class="market-toggle ${active ? 'active' : ''}" aria-pressed="${active}" onclick="toggleMarket('${h.id}')">${h.short}</button>`;
-      }).join('');
+    function filterRegime(regime, btn) {
+      appState.activeRegime = regime;
+      document.querySelectorAll(`[data-regime]`).forEach(el => {
+        el.classList.toggle(`is-active`, el.dataset.regime === regime);
+      });
+      const visible = regime === `all` ? JURISDICTIONS : JURISDICTIONS.filter(j => j.regime === regime);
+      if (visible.length > 0 && !visible.some(j => j.id === appState.selectedJurisdictionId)) {
+        appState.selectedJurisdictionId = visible[0].id;
+      }
+      renderOverviewTable();
+      renderMapFocusSummary();
+      renderMap();
+      persistState();
     }
 
-    function renderFactorInputs() {
-      const container = document.getElementById('factors-container');
+    function selectJurisdiction(id) {
+      appState.selectedJurisdictionId = id;
+      renderOverviewTable();
+      renderMapFocusSummary();
+      renderMap();
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 02: 2025-2028 MILESTONES SWIMLANE + ACCORDIONS + MODAL
+       ============================================================ */
+    function renderSwimlaneMatrix() {
+      const container = document.getElementById(`swimlane-container`);
       if (!container) return;
-      container.innerHTML = RISK_FACTORS.map(f => {
-        const currentScore = appState.assessment.scores[f.id] || 1;
-        return `
-          <div class="factor-card">
-            <div class="factor-header">
-              <span class="factor-title">${f.code} · ${f.name}</span>
-              <span class="factor-score-pill">權重 ${Math.round(f.weight * 100)}% · 目前 L${currentScore}</span>
-            </div>
-            <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">${f.desc}</div>
-            <div class="factor-options" role="radiogroup" aria-label="${f.name}">
-              ${f.options.map(opt => {
-                const selected = currentScore === opt.score;
-                return `
-                  <button type="button" class="factor-opt-btn ${selected ? 'selected' : ''}" aria-pressed="${selected}" onclick="setFactorScore('${f.id}', ${opt.score})">
-                    <div><strong>${opt.label}</strong></div>
-                    <div style="font-size: 0.75rem; opacity: 0.9; margin-top: 2px;">${opt.detail}</div>
-                  </button>
-                `;
-              }).join('')}
-            </div>
+      const years = [`2025`, `2026`, `2027`, `2028`];
+      const activeYear = appState.activeMilestoneYear;
+
+      const labelEl = document.getElementById(`active-year-label`);
+      if (labelEl) {
+        labelEl.textContent = activeYear === `all` ? `顯示：2025–2028 全區間` : `聚焦年份：${activeYear} 年里程碑`;
+      }
+
+      let html = `<div class="swimlane-head">司法管轄區</div>`;
+      years.forEach(y => {
+        html += `<div class="swimlane-head">${y} 年里程碑</div>`;
+      });
+
+      JURISDICTIONS.forEach(j => {
+        html += `
+          <div class="swimlane-country">
+            <span><span class="jurisdiction-code">${j.code}</span> ${j.name}</span>
           </div>
         `;
-      }).join('');
-    }
-
-    function computeRiskMetrics() {
-      const s = appState.assessment.scores;
-      let weightedSum = 0;
-      RISK_FACTORS.forEach(f => {
-        const val = s[f.id] || 1;
-        weightedSum += ((val - 1) / 3) * f.weight * 100;
+        years.forEach(y => {
+          const items = j.milestones.filter(m => m.year === y || (m.year === `2027` && y === `2028` && m.date.includes(`2028`)));
+          const dimmed = activeYear !== `all` && activeYear !== y;
+          let cellContent = ``;
+          if (items.length === 0) {
+            /* Check if any 2027–2028 continuous phase covers 2028 */
+            const spanItem = j.milestones.find(m => m.date.includes(`2027–2028`) && y === `2028`);
+            if (spanItem) {
+              cellContent = `
+                <button type="button" class="milestone-chip milestone-chip--${spanItem.tone}" onclick="openCountryModal('${j.id}')">
+                  <span class="milestone-chip-date">2028 延續</span>
+                  ${spanItem.text.slice(0, 34)}…
+                </button>
+              `;
+            } else {
+              cellContent = `<span style="font-size:0.75rem; color:var(--on-surface-variant);">常態監理／觀察期</span>`;
+            }
+          } else {
+            cellContent = items.map(m => `
+              <button type="button" class="milestone-chip milestone-chip--${m.tone}" onclick="openCountryModal('${j.id}')">
+                <span class="milestone-chip-date">${m.date}</span>
+                ${m.text.length > 42 ? m.text.slice(0, 42) + `…` : m.text}
+              </button>
+            `).join(``);
+          }
+          html += `<div class="swimlane-cell ${dimmed ? `is-dimmed` : ``}">${cellContent}</div>`;
+        });
       });
-      const totalScore = Math.round(weightedSum);
 
-      let levelLabel = `低風險（Low）`;
-      let levelClass = 'level-low';
-      if (totalScore >= 75 || (s.autonomy === 4 && s.interface === 4 && s.oversight >= 3)) {
-        levelLabel = `關鍵禁制注意（Critical）`;
-        levelClass = 'level-critical';
-      } else if (totalScore >= 52) {
-        levelLabel = `高度風險（High）`;
-        levelClass = 'level-high';
-      } else if (totalScore >= 28) {
-        levelLabel = `中度注意（Medium）`;
-        levelClass = 'level-medium';
-      }
-
-      let appType = `AI Assistant（人工主導輔助型）`;
-      if (s.autonomy >= 3 && s.interface >= 3) {
-        appType = `高度自主 AI Agent（具備系統行動與 MCP 能力）`;
-      } else if (s.autonomy >= 3 || s.interface >= 3) {
-        appType = `受控任務型 AI Agent / 進階 Copilot`;
-      }
-
-      // Jurisdictional triggers
-      const triggers = [];
-      const mk = appState.assessment.markets;
-      if (mk.includes('eu')) {
-        if (s.impact === 4 || s.data === 4) {
-          triggers.push(`<strong>歐盟 EU AI Act：</strong>因涉及重大權益或敏感資料，極可能落入 Annex III 高風險系統，須依 Digital Omnibus 時程於 2027/12 前完成品質管理、風險評估與人類監督設計。`);
-        } else {
-          triggers.push(`<strong>歐盟 EU AI Act：</strong>須確認底層模型履行 GPAI 技術文件與著作權遵循義務，並落實對使用者之 AI 互動透明告知。`);
-        }
-      }
-      if (mk.includes('us')) {
-        if (s.autonomy >= 3 || s.reversibility >= 3) {
-          triggers.push(`<strong>美國／加州監理：</strong>高度自主與高後果系統須比照加州 2026/09 行政命令設計獨立第三方審查與緊急切斷（Kill Switch）；若含前沿模型或法律應用，須符合 SB 53／SB 574 揭露義務。`);
-        } else {
-          triggers.push(`<strong>美國聯邦與州雙軌：</strong>關注聯邦 EO 14365 統一框架動向，並確認符合加州 AB 2013 訓練資料透明度摘要要求。`);
-        }
-      }
-      if (mk.includes('tw')) {
-        triggers.push(`<strong>台灣《AI 基本法》：</strong>自 2026/01/16 施行起適用七大治理原則（人類自主、隱私、資安、透明、公平、問責、永續）；須依數發部「AI 風險分類框架」對照${s.impact >= 3 ? '高風險／專門部會作用法調適規定' : '一般內部治理規範'}。`);
-      }
-      if (mk.includes('jp')) {
-        triggers.push(`<strong>日本《AI 推進法》與第二版基本計畫：</strong>現行享有創新彈性與自願性治理空間；${s.model >= 3 ? '若屬自建或部署高性能模型，請預備配合 2026 年底研擬之硬性安全報告義務。' : '建議採行內閣府發布之自願性安全指導方針。'}`);
-      }
-      if (mk.includes('sg')) {
-        if (s.autonomy >= 3 || s.interface >= 3) {
-          triggers.push(`<strong>新加坡 IMDA《自主 AI Agent 治理架構 v1.5》：</strong>觸發自主代理四大維度檢核，建議將工具沙盒、行動邊界與連鎖效應測試納入 Project Moonshot／AI Verify 評測。`);
-        } else {
-          triggers.push(`<strong>新加坡 IMDA《GenAI 治理架構》：</strong>建議參照 9 大軟性治理維度與 AI Verify 評測基準，強化企業可信賴度。`);
-        }
-      }
-      if (mk.includes('cn')) {
-        triggers.push(`<strong>中國網信辦三軌合規：</strong>對公眾提供服務須完成「算法推薦 + 大模型備案 + 大模型登記」，強制執行生成合成內容雙重標識；${s.impact >= 3 ? '若屬擬人化互動服務，須符合 2026/07 防沉迷與真人提示義務。' : '內部專用系統亦須落實資料跨境合規。'}`);
-      }
-      if (mk.includes('kr')) {
-        triggers.push(`<strong>韓國《AI 基本法》(2026/01/22 生效)：</strong>${s.impact >= 3 ? '可能構成「高影響 AI」，須履行事先告知義務、安全事故監測與深偽水印標籤' : '須確保生成式 AI 輸出具備水印標識，並依 PIPC 第三次計畫落實個資保護'}。`);
-      }
-
-      // Technical & governance controls
-      const controls = [];
-      if (s.autonomy >= 3 || s.interface >= 3) {
-        controls.push(`<strong>權限最小化與 MCP 沙盒隔離：</strong>拆解 Agent 讀寫憑證，對涉及財務、刪除或外部傳輸之高權限操作強制設置「人工雙重確認閘門 (Human Approval Gate)」。`);
-      }
-      if (s.oversight >= 2) {
-        controls.push(`<strong>可觀測性與 Kill Switch 緊急切斷：</strong>保留每步推理、Prompt 與 Tool Call 完整審計日誌，並設置可於毫秒級終止代理迴圈之緊急切斷開關。`);
-      }
-      if (s.data >= 3) {
-        controls.push(`<strong>敏感資料脫敏與 RBAC 存取控管：</strong>於輸入模型前執行 PII／營業秘密遮罩，確保 RAG 檢索嚴格繼承原始文件存取權限（ACL），並簽署零資料留存（ZDR）條款。`);
-      }
-      if (s.model >= 3) {
-        controls.push(`<strong>模型合規盤點與紅隊測試：</strong>禁止員工私自串接未經審查之 Shadow AI；自架開源模型須執行提示詞注入、越獄與偏見紅隊評測。`);
-      }
-      if (controls.length === 0) {
-        controls.push(`<strong>維持基線治理：</strong>持續定期檢視模型版本更新與內部使用規範，每年覆核一次八大風險因子變動情形。`);
-      }
-
-      return { totalScore, levelLabel, levelClass, appType, triggers, controls };
+      container.innerHTML = html;
     }
 
-    function evaluateRiskEngine() {
-      const m = computeRiskMetrics();
-      const banner = document.getElementById('risk-banner');
-      if (banner) {
-        banner.className = `risk-summary-banner ${m.levelClass}`;
-      }
-      const badge = document.getElementById('risk-classification-badge');
-      if (badge) badge.textContent = m.appType;
-      const lvl = document.getElementById('risk-level-text');
-      if (lvl) lvl.textContent = m.levelLabel;
-      const scr = document.getElementById('risk-score-text');
-      if (scr) scr.textContent = `${m.totalScore} / 100`;
+    function renderAccordions() {
+      const container = document.getElementById(`accordion-container`);
+      if (!container) return;
+      const activeYear = appState.activeMilestoneYear;
 
-      const hubCount = document.getElementById('triggered-hub-count');
-      if (hubCount) hubCount.textContent = `已選 ${appState.assessment.markets.length} 個市場`;
+      container.innerHTML = JURISDICTIONS.map(j => {
+        const isOpen = appState.openAccordions.includes(j.id);
+        const matchingCount = activeYear === `all`
+          ? j.milestones.length
+          : j.milestones.filter(m => m.year === activeYear || m.date.includes(activeYear)).length;
 
-      const trigList = document.getElementById('jurisdiction-triggers-list');
-      if (trigList) {
-        trigList.innerHTML = m.triggers.map(t => `<li>${t}</li>`).join('');
-      }
-      const ctrlList = document.getElementById('controls-guidance-list');
-      if (ctrlList) {
-        ctrlList.innerHTML = m.controls.map(c => `<li>${c}</li>`).join('');
-      }
+        const timelineHtml = j.milestones.map(m => {
+          const isMatch = activeYear !== `all` && (m.year === activeYear || m.date.includes(activeYear));
+          return `
+            <div class="timeline-item ${isMatch ? `is-highlighted` : ``}">
+              <span class="timeline-date">${m.date}</span>
+              <span style="font-size:0.88rem; line-height:1.5;">${m.text}</span>
+            </div>
+          `;
+        }).join(``);
 
-      renderRadarChart();
+        return `
+          <article class="country-accordion ${isOpen ? `is-open` : ``}" id="acc-${j.id}">
+            <button type="button" class="accordion-trigger" aria-expanded="${isOpen}" aria-controls="acc-body-${j.id}" onclick="toggleAccordion('${j.id}')">
+              <div class="accordion-head-left">
+                <span class="accordion-index">${j.index} · ${j.code}</span>
+                <span class="accordion-title">${j.name}（${j.enName}）</span>
+                <span class="tag ${j.regimeTagClass}">${j.regimeLabel}</span>
+                <span class="accordion-subtitle">${j.authority}</span>
+              </div>
+              <div class="accordion-head-right">
+                <span class="tag tag-mono">${activeYear === `all` ? `共 ${matchingCount} 項關鍵節點` : `${activeYear} 年：${matchingCount} 項`}</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </div>
+            </button>
+            <div class="accordion-body" id="acc-body-${j.id}">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-md); margin-bottom:var(--space-md);">
+                <p style="margin:0; max-width:72ch; font-size:0.95rem; line-height:1.65;">${j.summary}</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openCountryModal('${j.id}')">開啟子層完整檔案視窗</button>
+              </div>
+              <div class="country-detail-grid">
+                <div class="detail-block">
+                  <h4>核心法案與政策架構</h4>
+                  <ul class="law-list">
+                    ${j.laws.map(l => `<li>${l}</li>`).join(``)}
+                  </ul>
+                  <h4 style="margin-top:var(--space-md);">企業具體合規義務</h4>
+                  <ul class="obligation-list">
+                    ${j.obligations.map(o => `<li>${o}</li>`).join(``)}
+                  </ul>
+                </div>
+                <div class="detail-block">
+                  <h4>2025–2028 執法與立法時間軸</h4>
+                  <div class="timeline-vertical">
+                    ${timelineHtml}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
     }
 
-    function renderRadarChart() {
-      const canvas = document.getElementById('risk-radar-chart');
-      if (!canvas || typeof Chart === 'undefined') return;
-      const labels = RISK_FACTORS.map(f => `${f.code} ${f.name.split(' ')[0]}`);
-      const values = RISK_FACTORS.map(f => appState.assessment.scores[f.id] || 1);
+    function filterMilestoneYear(year, btn) {
+      appState.activeMilestoneYear = year;
+      document.querySelectorAll(`[data-year]`).forEach(el => {
+        el.classList.toggle(`is-active`, el.dataset.year === year);
+      });
+      renderSwimlaneMatrix();
+      renderAccordions();
+      persistState();
+    }
 
-      if (radarChartInstance) radarChartInstance.destroy();
+    function toggleAccordion(id) {
+      const idx = appState.openAccordions.indexOf(id);
+      if (idx >= 0) {
+        appState.openAccordions.splice(idx, 1);
+      } else {
+        appState.openAccordions.push(id);
+      }
+      renderAccordions();
+      persistState();
+    }
+
+    function toggleAllAccordions(expand) {
+      appState.openAccordions = expand ? JURISDICTIONS.map(j => j.id) : [];
+      renderAccordions();
+      persistState();
+    }
+
+    function jumpToCountryAccordion(id) {
+      if (!appState.openAccordions.includes(id)) {
+        appState.openAccordions.push(id);
+        renderAccordions();
+        persistState();
+      }
+      const el = document.getElementById(`acc-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    /* Sub-Layer Detail Modal */
+    function openCountryModal(id) {
+      const j = JURISDICTIONS.find(item => item.id === id);
+      const modal = document.getElementById(`country-modal`);
+      const pill = document.getElementById(`modal-country-pill`);
+      const title = document.getElementById(`modal-country-title`);
+      const sub = document.getElementById(`modal-country-subtitle`);
+      const content = document.getElementById(`modal-country-content`);
+      if (!j || !modal || !content) return;
+
+      if (pill) pill.textContent = `JURISDICTION ${j.index} · ${j.code}`;
+      if (title) title.textContent = `${j.name}（${j.enName}）AI 法規與合規檔案`;
+      if (sub) sub.textContent = `${j.regimeLabel} ｜ 主管機關：${j.authority}`;
+
+      content.innerHTML = `
+        <div class="aside-box" style="margin-bottom:var(--space-md); border-radius:var(--rounded);">
+          <strong style="display:block; margin-bottom:var(--space-xs); color:var(--secondary);">法制演進與監理摘要</strong>
+          <p style="margin:0; font-size:0.9375rem; line-height:1.65;">${j.summary}</p>
+        </div>
+        <div class="country-detail-grid" style="margin-bottom:var(--space-md);">
+          <div class="detail-block">
+            <h4>核心立法與監理框架</h4>
+            <ul class="law-list">
+              ${j.laws.map(l => `<li>${l}</li>`).join(``)}
+            </ul>
+          </div>
+          <div class="detail-block">
+            <h4>企業落地合規義務清單</h4>
+            <ul class="obligation-list">
+              ${j.obligations.map(o => `<li>${o}</li>`).join(``)}
+            </ul>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>2025–2028 年分年里程碑明細</h4>
+          <div class="timeline-vertical">
+            ${j.milestones.map(m => `
+              <div class="timeline-item">
+                <span class="timeline-date">${m.date}</span>
+                <span style="font-size:0.9rem;">${m.text}</span>
+              </div>
+            `).join(``)}
+          </div>
+        </div>
+      `;
+
+      modal.classList.add(`is-open`);
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+    }
+
+    function closeCountryModal() {
+      const modal = document.getElementById(`country-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target && event.target.id === `country-modal`) {
+        closeCountryModal();
+      }
+    }
+
+    /* ============================================================
+       SECTION 03: 8 RISK ASSESSMENT FACTORS & RADAR SIMULATOR
+       ============================================================ */
+    function renderRiskFactorsUI() {
+      const grid = document.getElementById(`risk-factors-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = RISK_DIMENSIONS.map(dim => {
+        const factorsHtml = dim.factors.map(f => {
+          const val = appState.riskScores[f.id] ?? f.defaultVal;
+          return `
+            <div class="factor-control">
+              <div class="factor-label-row">
+                <label class="factor-label" for="slider-${f.id}">${f.name}</label>
+                <span class="factor-score-pill" id="val-${f.id}">${val} / 5</span>
+              </div>
+              <input type="range" class="risk-slider" id="slider-${f.id}" min="1" max="5" step="1" value="${val}" oninput="updateRiskFactor('${f.id}', this.value)">
+              <p class="factor-hint">${f.hint}</p>
+            </div>
+          `;
+        }).join(``);
+
+        return `
+          <div class="dimension-card">
+            <div class="dimension-header">
+              <h3 class="dimension-title">${dim.title}</h3>
+              <span class="tag tag-mono" id="dim-avg-${dim.id}">平均 2.0</span>
+            </div>
+            ${factorsHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function computeAndRenderRiskSummary() {
+      const scores = appState.riskScores;
+      const total = Object.values(scores).reduce((acc, v) => acc + Number(v), 0);
+
+      const dimAverages = RISK_DIMENSIONS.map(dim => {
+        const sum = dim.factors.reduce((acc, f) => acc + Number(scores[f.id] || 1), 0);
+        const avg = sum / dim.factors.length;
+        const avgBadge = document.getElementById(`dim-avg-${dim.id}`);
+        if (avgBadge) avgBadge.textContent = `均值 ${avg.toFixed(1)} / 5`;
+        return avg;
+      });
+
+      const banner = document.getElementById(`risk-score-banner`);
+      const totalEl = document.getElementById(`risk-total-score`);
+      const badgeEl = document.getElementById(`risk-tier-badge`);
+      const subEl = document.getElementById(`risk-tier-sub`);
+      const trigEl = document.getElementById(`triggered-jurisdictions`);
+      const listEl = document.getElementById(`compliance-action-list`);
+
+      if (totalEl) totalEl.textContent = `${total} / 40`;
+
+      if (banner && badgeEl && subEl) {
+        banner.classList.remove(`tier-low`, `tier-mid`, `tier-high`);
+        if (total >= 28 || Number(scores.f5_privacy) === 5 && Number(scores.f7_criticality) === 5) {
+          banner.classList.add(`tier-high`);
+          badgeEl.className = `tag tag-red`;
+          badgeEl.textContent = `高風險／高影響 AI（High-Impact）`;
+          subEl.textContent = `觸發歐盟高風險／韓國高影響 AI／自主代理強制護欄義務`;
+        } else if (total >= 18) {
+          banner.classList.add(`tier-mid`);
+          badgeEl.className = `tag tag-amber`;
+          badgeEl.textContent = `中度風險 · 須落實透明度與審核`;
+          subEl.textContent = `須符合生成內容標識、訓練資料揭露與人工覆核機制`;
+        } else {
+          banner.classList.add(`tier-low`);
+          badgeEl.className = `tag tag-green`;
+          badgeEl.textContent = `低風險 · 創新友善區間`;
+          subEl.textContent = `符合日本促進型架構與歐盟最低風險自願指引即可`;
+        }
+      }
+
+      /* Determine triggered regulatory obligations based on specific 8 factors */
+      const tags = [];
+      const actions = [];
+
+      if (Number(scores.f1_decision) >= 4 || Number(scores.f2_chaining) >= 4) {
+        tags.push(`<span class="tag tag-amber">新加坡 Agentic AI v1.5</span>`);
+        tags.push(`<span class="tag tag-red">加州 Kill Switch 行政令</span>`);
+        actions.push(`<strong>Agent 權限與緊急切斷：</strong>依新加坡 IMDA v1.5 與加州 2026/9 行政令，必須設定工具呼叫最小權限邊界、行動日誌及即時 Kill Switch 中斷按鈕。`);
+      }
+      if (Number(scores.f3_transparency) >= 3) {
+        tags.push(`<span class="tag tag-slate">中／韓 AI 水印標識</span>`);
+        tags.push(`<span class="tag tag-slate">加州 AB 2013 / SB 53</span>`);
+        actions.push(`<strong>透明度與水印義務：</strong>依中國《生成合成內容標識辦法》及韓國《AI 基本法》，強制加註顯式 AI 身分提示與隱式水印，並備妥訓練資料摘要。`);
+      }
+      if (Number(scores.f5_privacy) >= 4 || Number(scores.f7_criticality) >= 4) {
+        tags.push(`<span class="tag tag-slate">歐盟 Annex III 高風險</span>`);
+        tags.push(`<span class="tag tag-green">台灣 AI 基本法七大原則</span>`);
+        actions.push(`<strong>高影響與個資保護：</strong>禁止使用未經同意之即時生物識別（歐盟紅線）；高影響場域（金融／醫療／法律）應落實韓國事先告知義務與台灣人工最終決定權。`);
+      }
+      if (Number(scores.f4_guardrails) >= 4) {
+        tags.push(`<span class="tag tag-red">日本高性能安全修法警戒</span>`);
+        actions.push(`<strong>第三方評測與紅隊演練：</strong>建議導入新加坡 AI Verify / Project Moonshot 評測套件或委託第三方進行對抗性紅隊測試。`);
+      }
+      if (Number(scores.f8_crossborder) >= 4) {
+        tags.push(`<span class="tag tag-red">中國三軌備案（網信辦）</span>`);
+        actions.push(`<strong>跨境多軌合規對齊：</strong>若向中國境內公眾提供服務，須完成「算法推薦＋大模型備案＋應用登記」；對歐美服務則依歐盟 2027.12 時程提前進行 CE 合格評定準備。`);
+      }
+      if (actions.length === 0) {
+        tags.push(`<span class="tag tag-green">低合規摩擦區間</span>`);
+        actions.push(`<strong>基礎治理建議：</strong>維持內部提示詞日誌與企業敏感資料 DLP 過濾，定期依台灣數發部風險分類框架進行年度覆檢即可。`);
+      }
+
+      if (trigEl) trigEl.innerHTML = tags.join(``);
+      if (listEl) listEl.innerHTML = actions.map(a => `<li>${a}</li>`).join(``);
+
+      renderRadarChart(dimAverages);
+    }
+
+    function renderRadarChart(dimAverages) {
+      const canvas = document.getElementById(`risk-radar-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const data1 = getCssToken(`--data-1`);
+      const data1Fill = getCssToken(`--data-1-fill`);
+      const data2 = getCssToken(`--data-2`);
+      const gridColor = getCssToken(`--outline-variant`);
+      const textColor = getCssToken(`--on-surface`);
+
+      if (radarChartInstance) {
+        radarChartInstance.data.datasets[0].data = dimAverages;
+        radarChartInstance.update();
+        return;
+      }
+
       radarChartInstance = new Chart(canvas, {
-        type: 'radar',
+        type: `radar`,
         data: {
-          labels,
+          labels: RISK_DIMENSIONS.map(d => d.shortTitle),
           datasets: [{
-            label: `目前應用風險值`,
-            data: values,
-            borderColor: cssToken('--data-1'),
-            backgroundColor: cssToken('--secondary-tint'),
-            pointBackgroundColor: cssToken('--data-2'),
-            pointBorderColor: cssToken('--on-surface'),
-            borderWidth: 2
+            label: `目前系統風險輪廓 (1–5)`,
+            data: dimAverages,
+            backgroundColor: data1Fill,
+            borderColor: data1,
+            borderWidth: 2.5,
+            pointBackgroundColor: data2,
+            pointBorderColor: data1,
+            pointRadius: 5
           }]
         },
         options: {
@@ -2484,75 +2259,170 @@
           scales: {
             r: {
               min: 0,
-              max: 4,
-              ticks: { stepSize: 1, backdropColor: 'transparent', color: cssToken('--on-surface-variant') },
-              grid: { color: cssToken('--outline-variant') },
-              angleLines: { color: cssToken('--outline-variant') },
-              pointLabels: { color: cssToken('--on-surface'), font: { size: 11, weight: '600' } }
+              max: 5,
+              ticks: {
+                stepSize: 1,
+                backdropColor: `transparent`,
+                color: textColor,
+                font: { family: `Geist Mono, monospace`, size: 11 }
+              },
+              grid: { color: gridColor },
+              angleLines: { color: gridColor },
+              pointLabels: {
+                color: textColor,
+                font: { family: `Noto Sans TC, sans-serif`, size: 12, weight: `600` }
+              }
             }
           },
           plugins: {
-            legend: { display: false }
+            legend: {
+              display: true,
+              position: `bottom`,
+              labels: {
+                color: textColor,
+                font: { family: `Noto Sans TC, sans-serif`, size: 12 }
+              }
+            }
           }
         }
       });
     }
 
-    function renderSavedScenarios() {
-      const wrap = document.getElementById('saved-scenarios-list');
-      if (!wrap) return;
-      if (appState.savedScenarios.length === 0) {
-        wrap.innerHTML = `<span style="font-size: 0.8125rem; color: var(--on-surface-variant);">尚未儲存自訂評估專案。調整左側 8 大因子後，點擊「儲存目前評估至清冊」即可跨次保留比對。</span>`;
-        return;
-      }
-      wrap.innerHTML = appState.savedScenarios.map(sc => `
-        <button type="button" class="scenario-chip" onclick="loadSavedScenario('${sc.id}')">
-          <span>${sc.name}</span>
-          <span class="tag tag-stone">${sc.totalScore}分 · ${sc.levelLabel.split('（')[0]}</span>
-        </button>
-      `).join('');
+    function updateRiskFactor(factorId, value) {
+      const numVal = Number(value);
+      appState.riskScores[factorId] = numVal;
+      appState.activePreset = `custom`;
+      const pill = document.getElementById(`val-${factorId}`);
+      if (pill) pill.textContent = `${numVal} / 5`;
+
+      const presetTag = document.getElementById(`risk-preset-tag`);
+      if (presetTag) presetTag.textContent = `自訂模擬`;
+      document.querySelectorAll(`[data-preset]`).forEach(el => el.classList.remove(`is-active`));
+
+      computeAndRenderRiskSummary();
+      persistState();
     }
 
-    // Initialization
+    function applyRiskPreset(presetKey, btn) {
+      const preset = RISK_PRESETS[presetKey];
+      if (!preset) return;
+      appState.activePreset = presetKey;
+      appState.riskScores = Object.assign({}, preset.values);
+
+      document.querySelectorAll(`[data-preset]`).forEach(el => {
+        el.classList.toggle(`is-active`, el.dataset.preset === presetKey);
+      });
+      const presetTag = document.getElementById(`risk-preset-tag`);
+      if (presetTag) presetTag.textContent = preset.label;
+
+      Object.keys(preset.values).forEach(fId => {
+        const slider = document.getElementById(`slider-${fId}`);
+        const pill = document.getElementById(`val-${fId}`);
+        if (slider) slider.value = preset.values[fId];
+        if (pill) pill.textContent = `${preset.values[fId]} / 5`;
+      });
+
+      computeAndRenderRiskSummary();
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 04: AI ASSISTANT VS AI AGENT MATRIX
+       ============================================================ */
+    function renderAgentMatrix() {
+      const tbody = document.getElementById(`matrix-table-body`);
+      if (!tbody) return;
+
+      const rows = appState.activeMatrixCat === `all`
+        ? AGENT_MATRIX_ROWS
+        : AGENT_MATRIX_ROWS.filter(r => r.category === appState.activeMatrixCat);
+
+      tbody.innerHTML = rows.map(r => {
+        const catClass = r.category === `arch` ? `tag-slate` : r.category === `risk` ? `tag-red` : `tag-amber`;
+        return `
+          <tr>
+            <td><strong>${r.dimension}</strong></td>
+            <td><span class="tag ${catClass}">${r.categoryLabel}</span></td>
+            <td style="font-size:0.875rem; line-height:1.55;">${r.assistant}</td>
+            <td style="font-size:0.875rem; line-height:1.55; background:var(--background);">${r.agent}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function filterMatrixCategory(cat, btn) {
+      appState.activeMatrixCat = cat;
+      document.querySelectorAll(`[data-matrix-cat]`).forEach(el => {
+        el.classList.toggle(`is-active`, el.dataset.matrixCat === cat);
+      });
+      renderAgentMatrix();
+      persistState();
+    }
+
+    /* ============================================================
+       INITIALIZATION & STATE HYDRATION
+       ============================================================ */
     async function initDashboard() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
         try {
           const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === 'object') {
-            if (saved.selectedHubId) appState.selectedHubId = saved.selectedHubId;
-            if (saved.assessment && saved.assessment.scores) {
-              appState.assessment = saved.assessment;
-              const nameInput = document.getElementById('usecase-name');
-              if (nameInput) nameInput.value = saved.assessment.usecaseName || '';
-            }
-            if (Array.isArray(saved.savedScenarios)) {
-              appState.savedScenarios = saved.savedScenarios;
+          if (saved && typeof saved === `object`) {
+            if (saved.activeRegime) appState.activeRegime = saved.activeRegime;
+            if (saved.selectedJurisdictionId) appState.selectedJurisdictionId = saved.selectedJurisdictionId;
+            if (saved.activeMilestoneYear) appState.activeMilestoneYear = saved.activeMilestoneYear;
+            if (Array.isArray(saved.openAccordions)) appState.openAccordions = saved.openAccordions;
+            if (saved.activeMatrixCat) appState.activeMatrixCat = saved.activeMatrixCat;
+            if (saved.activePreset) appState.activePreset = saved.activePreset;
+            if (saved.riskScores && typeof saved.riskScores === `object`) {
+              appState.riskScores = Object.assign({}, appState.riskScores, saved.riskScores);
             }
           }
-        } catch (e) {
-          // Proceed with clean defaults if state read fails
+        } catch (err) {
+          /* Proceed with default state */
         }
       }
 
-      renderHubPills();
-      renderHubDetail();
-      renderHubTable();
-      renderHubChart();
-      initWorldMap();
-      renderTimeline();
-      renderQuadrantDetail();
-      renderArchetypes();
-      renderMarketToggles();
-      renderFactorInputs();
-      evaluateRiskEngine();
-      renderSavedScenarios();
+      /* Sync filter button active classes to restored state */
+      document.querySelectorAll(`[data-regime]`).forEach(el => {
+        el.classList.toggle(`is-active`, el.dataset.regime === appState.activeRegime);
+      });
+      document.querySelectorAll(`[data-year]`).forEach(el => {
+        el.classList.toggle(`is-active`, el.dataset.year === appState.activeMilestoneYear);
+      });
+      document.querySelectorAll(`[data-matrix-cat]`).forEach(el => {
+        el.classList.toggle(`is-active`, el.dataset.matrixCat === appState.activeMatrixCat);
+      });
+      document.querySelectorAll(`[data-preset]`).forEach(el => {
+        el.classList.toggle(`is-active`, el.dataset.preset === appState.activePreset);
+      });
+      const presetTag = document.getElementById(`risk-preset-tag`);
+      if (presetTag) {
+        presetTag.textContent = RISK_PRESETS[appState.activePreset] ? RISK_PRESETS[appState.activePreset].label : `自訂模擬`;
+      }
 
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+      renderOverviewTable();
+      renderMapFocusSummary();
+      renderMap();
+      renderSwimlaneMatrix();
+      renderAccordions();
+      renderRiskFactorsUI();
+      computeAndRenderRiskSummary();
+      renderAgentMatrix();
+
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+
+      document.addEventListener(`keydown`, function (e) {
+        if (e.key === `Escape`) closeCountryModal();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    document.addEventListener('DOMContentLoaded', initDashboard);
+    document.addEventListener(`DOMContentLoaded`, initDashboard);
   </script>
 </body>
 </html>
